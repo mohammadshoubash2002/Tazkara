@@ -1,6 +1,20 @@
 version: '3.8'
 
 services:
+    rabbitmq:
+      container_name: rabbitmq
+      image: rabbitmq:3-management
+      ports:
+        - "5678:5672"
+        - "15672:15672"
+      environment:
+        - RABBITMQ_DEFAULT_USER=guest
+        - RABBITMQ_DEFAULT_PASS=guest
+      volumes:
+        - rabbitmq-data:/var/lib/rabbitmq
+      networks:
+        - default
+
     identity-service:
       build: ./identity-service
       container_name: identity-service
@@ -18,9 +32,14 @@ services:
         - "8082:8082"
       depends_on:
         - identity-service
+        - rabbitmq
       environment:
         - IDENTITY_SERVICE_URL=http://identity-service:8081
         - BOOKING_SERVICE_URL=http://booking-service:8083
+        - SPRING_RABBITMQ_HOST=rabbitmq
+        - SPRING_RABBITMQ_PORT=5672
+        - SPRING_RABBITMQ_USERNAME=guest
+        - SPRING_RABBITMQ_PASSWORD=guest
       volumes:
         - event-service-data:/app/data
       networks:
@@ -34,9 +53,14 @@ services:
       depends_on:
         - identity-service
         - event-service
+        - rabbitmq
       environment:
         - IDENTITY_SERVICE_URL=http://identity-service:8081
         - EVENT_SERVICE_URL=http://event-service:8082
+        - SPRING_RABBITMQ_HOST=rabbitmq
+        - SPRING_RABBITMQ_PORT=5672
+        - SPRING_RABBITMQ_USERNAME=guest
+        - SPRING_RABBITMQ_PASSWORD=guest
       volumes:
         - booking-service-data:/app/data
       networks:
@@ -46,6 +70,7 @@ volumes:
   identity-service-data:
   event-service-data:
   booking-service-data:
+  rabbitmq-data:
 
 networks:
   default:
