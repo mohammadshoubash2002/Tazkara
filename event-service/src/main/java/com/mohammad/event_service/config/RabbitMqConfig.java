@@ -1,0 +1,47 @@
+package com.mohammad.event_service.config;
+
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.core.BindingBuilder;
+import org.springframework.amqp.core.DirectExchange;
+import org.springframework.amqp.core.Queue;
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
+import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class RabbitMqConfig {
+
+    @Value("${app.rabbitmq.exchange}")
+    private String exchange;
+
+    @Value("${app.rabbitmq.booking-created-queue}")
+    private String bookingCreatedQueue;
+
+    @Value("${app.rabbitmq.booking-created-routing-key}")
+    private String bookingCreatedRoutingKey;
+
+    @Bean
+    public DirectExchange bookingExchange() {
+        return new DirectExchange(exchange);
+    }
+
+    @Bean
+    public Queue bookingCreatedQueue() {
+        return new Queue(bookingCreatedQueue, true);
+    }
+
+    @Bean
+    public Binding bookingCreatedBinding() {
+        return BindingBuilder
+                .bind(bookingCreatedQueue())
+                .to(bookingExchange())
+                .with(bookingCreatedRoutingKey);
+    }
+
+    @Bean
+    public MessageConverter jsonMessageConverter() {
+        return new JacksonJsonMessageConverter();
+    }
+}

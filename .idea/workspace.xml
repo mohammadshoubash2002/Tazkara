@@ -5,11 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="chore(rabbitmq): add AMQP dependencies and configuration for services">
-      <change afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/config/RabbitMqConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingCreatedEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingEventPublisher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/RabbitMqConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCreatedConsumer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCreatedEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCreatedEvent2.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/BookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/BookingService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,61 +34,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000195563953271" />
-      <entry key="S5" value="1.013077222817374" />
-      <entry key="S10" value="1.1143603612908777" />
-      <entry key="S30" value="1.5357333658996166" />
-      <entry key="S60" value="2.874020491812108" />
-      <entry key="M2" value="9.593992817922015" />
-      <entry key="M5" value="30.755177349116693" />
-      <entry key="M10" value="49.46303931261675" />
-      <entry key="M15" value="58.635386455176146" />
-      <entry key="M30" value="69.95017481362902" />
-      <entry key="H1" value="76.58962383857286" />
-      <entry key="H2" value="80.19233137973319" />
-      <entry key="H4" value="82.06973497793427" />
-      <entry key="D1" value="83.67454716009203" />
-      <entry key="W1" value="83.9534141537965" />
+      <entry key="MS100" value="1.000000034711766" />
+      <entry key="MS500" value="1.0322177599623372" />
+      <entry key="S2" value="1.4236745028570947" />
+      <entry key="S5" value="1.7185418789516458" />
+      <entry key="S10" value="1.9384916707662458" />
+      <entry key="S30" value="2.4502762748082745" />
+      <entry key="S60" value="3.7929124469057185" />
+      <entry key="M2" value="10.457647421585126" />
+      <entry key="M5" value="31.57959490773112" />
+      <entry key="M10" value="50.32164405854643" />
+      <entry key="M15" value="59.52358957262464" />
+      <entry key="M30" value="70.8834579119315" />
+      <entry key="H1" value="77.55309039596114" />
+      <entry key="H2" value="81.17320312683383" />
+      <entry key="H4" value="83.05994635947039" />
+      <entry key="D1" value="84.67288373949626" />
+      <entry key="W1" value="84.9531757282832" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.8603695897188775E-101" />
-      <entry key="S5" value="7.833608093363261E-41" />
-      <entry key="S10" value="1.2315991529370916E-20" />
-      <entry key="S30" value="4.7277520833226615E-7" />
-      <entry key="S60" value="0.0013064440585035765" />
-      <entry key="M2" value="0.07113799685517591" />
-      <entry key="M5" value="0.7947138057654745" />
-      <entry key="M10" value="1.7815937678048488" />
-      <entry key="M15" value="2.3324842663999874" />
-      <entry key="M30" value="3.054233332170299" />
-      <entry key="H1" value="3.495197843890447" />
-      <entry key="H2" value="3.739069490480453" />
-      <entry key="H4" value="3.867329517514434" />
-      <entry key="D1" value="3.97757558279622" />
-      <entry key="W1" value="3.996788769888691" />
+      <entry key="MS100" value="3.809602505192906E-5" />
+      <entry key="MS500" value="0.1306700125256456" />
+      <entry key="S2" value="0.6012346244490887" />
+      <entry key="S5" value="0.8158636674234934" />
+      <entry key="S10" value="0.9032517187492606" />
+      <entry key="S30" value="0.9666512112503283" />
+      <entry key="S60" value="0.9844535681103637" />
+      <entry key="M2" value="1.0616833655438462" />
+      <entry key="M5" value="1.7867907008012913" />
+      <entry key="M10" value="2.7748064334244225" />
+      <entry key="M15" value="3.326907085113302" />
+      <entry key="M30" value="4.050755132907045" />
+      <entry key="H1" value="4.493248015679847" />
+      <entry key="H2" value="4.7380362963269" />
+      <entry key="H4" value="4.8667975935203005" />
+      <entry key="D1" value="4.9774847329765946" />
+      <entry key="W1" value="4.996775736673344" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.001912930268724467" />
-      <entry key="MS500" value="0.28598274330095186" />
-      <entry key="S2" value="0.7313016391289506" />
-      <entry key="S5" value="0.8954023167722837" />
-      <entry key="S10" value="1.0536400305893956" />
-      <entry key="S30" value="1.5145776849143102" />
-      <entry key="S60" value="2.8616846334927666" />
-      <entry key="M2" value="9.652248381782508" />
-      <entry key="M5" value="31.537904745339905" />
-      <entry key="M10" value="51.23560252870968" />
-      <entry key="M15" value="60.96084841533791" />
-      <entry key="M30" value="73.00027596595748" />
-      <entry key="H1" value="80.08257277862019" />
-      <entry key="H2" value="83.93022674330129" />
-      <entry key="H4" value="85.93646447964885" />
-      <entry key="D1" value="87.65202089418747" />
-      <entry key="W1" value="87.9501883280336" />
+      <entry key="MS100" value="4.2223693661331847E-4" />
+      <entry key="MS500" value="0.2603816369487931" />
+      <entry key="S2" value="1.4344778482974843" />
+      <entry key="S5" value="2.215519244701036" />
+      <entry key="S10" value="2.663694205866704" />
+      <entry key="S30" value="3.352406326723321" />
+      <entry key="S60" value="4.7415447223560605" />
+      <entry key="M2" value="11.495275203625024" />
+      <entry key="M5" value="33.34990718978195" />
+      <entry key="M10" value="53.08516253256848" />
+      <entry key="M15" value="62.84196492420777" />
+      <entry key="M30" value="74.92932306378664" />
+      <entry key="H1" value="82.04370962574177" />
+      <entry key="H2" value="85.90987507801479" />
+      <entry key="H4" value="87.92604875438063" />
+      <entry key="D1" value="89.65025074934164" />
+      <entry key="W1" value="89.9499346012636" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -145,6 +145,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="chore(docker): add RabbitMQ service to docker compose" />
