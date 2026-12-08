@@ -1,27 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="" />
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="chore(docker): add RabbitMQ service to docker compose">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/booking-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/booking-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/resources/application.properties" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="76" />
+    <option name="cachedIndexableFilesCount" value="342" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6,
-  "fromUser": false
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0015977282435433" />
+      <entry key="MS500" value="1.7985918497875741" />
+      <entry key="S2" value="5.666627173288747" />
+      <entry key="S5" value="9.811504849835854" />
+      <entry key="S10" value="12.787836950316958" />
+      <entry key="S30" value="21.445518362021396" />
+      <entry key="S60" value="29.281050287867476" />
+      <entry key="M2" value="37.58875609800104" />
+      <entry key="M5" value="50.39031593558754" />
+      <entry key="M10" value="58.922096032614235" />
+      <entry key="M15" value="62.660389497206666" />
+      <entry key="M30" value="66.98416685429417" />
+      <entry key="H1" value="69.39817859455447" />
+      <entry key="H2" value="70.67461755840712" />
+      <entry key="H4" value="71.33106168693713" />
+      <entry key="D1" value="71.88763144031587" />
+      <entry key="W1" value="71.98392567852699" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="6.5772074285181905E-202" />
+      <entry key="S2" value="5.097656748677973E-51" />
+      <entry key="S5" value="8.755047803379832E-21" />
+      <entry key="S10" value="1.3020202001954147E-10" />
+      <entry key="S30" value="0.0010376179470788871" />
+      <entry key="S60" value="0.06120433847213724" />
+      <entry key="M2" value="0.48690846729946186" />
+      <entry key="M5" value="1.7153353417985944" />
+      <entry key="M10" value="2.617446561895132" />
+      <entry key="M15" value="3.0143810362453305" />
+      <entry key="M30" value="3.4720976070205403" />
+      <entry key="H1" value="3.726632956197909" />
+      <entry key="H2" value="3.8608769889573744" />
+      <entry key="H4" value="3.929817588130667" />
+      <entry key="D1" value="3.9882157414171573" />
+      <entry key="W1" value="3.998314386686009" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9541528296999195" />
+      <entry key="MS500" value="1.7789447491121604" />
+      <entry key="S2" value="5.650731567074" />
+      <entry key="S5" value="9.800552674296547" />
+      <entry key="S10" value="12.780747020992228" />
+      <entry key="S30" value="21.442680567365247" />
+      <entry key="S60" value="29.33869634173422" />
+      <entry key="M2" value="38.070102365409404" />
+      <entry key="M5" value="52.09918950647542" />
+      <entry key="M10" value="61.534752744232854" />
+      <entry key="M15" value="65.67111899728012" />
+      <entry key="M30" value="70.45417409585131" />
+      <entry key="H1" value="73.12369271875005" />
+      <entry key="H2" value="74.53491569896843" />
+      <entry key="H4" value="75.26058485973432" />
+      <entry key="D1" value="75.87579740773954" />
+      <entry key="W1" value="75.98223293723025" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3L4xxMLdjQ3XUuqS82RdsqwoPzk" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -35,9 +108,13 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "integrate-rappitmq",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/mohammadshoubash/projects/Tazkara"
+    "last_opened_file_path": "/Users/mohammadshoubash/projects/Tazkara",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -60,5 +137,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="chore(docker): add RabbitMQ service to docker compose" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore(docker): add RabbitMQ service to docker compose" />
   </component>
 </project>
