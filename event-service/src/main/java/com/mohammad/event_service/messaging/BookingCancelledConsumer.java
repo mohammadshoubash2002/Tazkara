@@ -11,6 +11,7 @@ public class BookingCancelledConsumer {
         System.out.println("Booking ID: " + event.getBookingId());
         System.out.println("Event ID: " + event.getEventId());
         System.out.println("User ID: " + event.getUserId());
+        System.out.println("Quantity: " + event.getQuantity());
 
         // reserve tickets logic goes here.
     }
