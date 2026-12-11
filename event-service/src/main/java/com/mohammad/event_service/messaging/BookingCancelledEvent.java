@@ -5,14 +5,16 @@ public class BookingCancelledEvent {
     private Long bookingId;
     private Long eventId;
     private Long userId;
+    private Integer quantity;
 
     public BookingCancelledEvent() {
     }
 
-    public BookingCancelledEvent(Long bookingId, Long eventId, Long userId) {
+    public BookingCancelledEvent(Long bookingId, Long eventId, Long userId, Integer quantity) {
         this.bookingId = bookingId;
         this.eventId = eventId;
         this.userId = userId;
+        this.quantity = quantity;
     }
 
     public Long getBookingId() {
@@ -37,5 +39,13 @@ public class BookingCancelledEvent {
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
     }
 }

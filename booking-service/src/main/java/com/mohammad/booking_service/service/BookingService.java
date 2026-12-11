@@ -493,7 +493,8 @@ public class BookingService {
         bookingEventPublisher.publishBookingCancelled(new BookingCancelledEvent(
                 booking.getId(),
                 Long.valueOf(booking.getEventId()),
-                Long.valueOf(booking.getUserId())
+                Long.valueOf(booking.getUserId()),
+                booking.getTicketsCount()
         ));
 
         // 8. Tickets return to availability (Release tickets in event-service)
