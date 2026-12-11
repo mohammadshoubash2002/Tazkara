@@ -15,11 +15,18 @@ public class BookingEventPublisher {
     @Value("${app.rabbitmq.booking-created-routing-key}")
     private String bookingCreatedRoutingKey;
 
+    @Value("${app.rabbitmq.booking-cancelled-routing-key}")
+    private String bookingCancelledRoutingKey;
+
     public BookingEventPublisher(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
     }
 
     public void publishBookingCreated(BookingCreatedEvent event) {
         rabbitTemplate.convertAndSend(exchange, bookingCreatedRoutingKey, event);
+    }
+
+    public void publishBookingCancelled(BookingCancelledEvent event) {
+        rabbitTemplate.convertAndSend(exchange, bookingCancelledRoutingKey, event);
     }
 }
