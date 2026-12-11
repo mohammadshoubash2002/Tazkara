@@ -22,6 +22,12 @@ public class RabbitMqConfig {
     @Value("${app.rabbitmq.booking-created-routing-key}")
     private String bookingCreatedRoutingKey;
 
+    @Value("${app.rabbitmq.booking-cancelled-queue}")
+    private String bookingCancelledQueue;
+
+    @Value("${app.rabbitmq.booking-cancelled-routing-key}")
+    private String bookingCancelledRoutingKey;
+
     @Bean
     public DirectExchange bookingExchange() {
         return new DirectExchange(exchange);
@@ -33,11 +39,24 @@ public class RabbitMqConfig {
     }
 
     @Bean
+    public Queue bookingCancelledQueue() {
+        return new Queue(bookingCancelledQueue, true);
+    }
+
+    @Bean
     public Binding bookingCreatedBinding() {
         return BindingBuilder
                 .bind(bookingCreatedQueue())
                 .to(bookingExchange())
                 .with(bookingCreatedRoutingKey);
+    }
+
+    @Bean
+    public Binding bookingCancelledBinding() {
+        return BindingBuilder
+                .bind(bookingCancelledQueue())
+                .to(bookingExchange())
+                .with(bookingCancelledRoutingKey);
     }
 
     @Bean
