@@ -490,16 +490,22 @@ public class BookingService {
                 "Reason: " + booking.getCancellationReason()
         ));
 
+        Map<String, Integer> ticketCounts = new HashMap<>();
+
+        if (booking.getItems() != null) {
+            for (BookingItem item : booking.getItems()) {
+                ticketCounts.merge(item.getTicketTypeName(), item.getQuantity(), Integer::sum);
+            }
+        }
+
         bookingEventPublisher.publishBookingCancelled(new BookingCancelledEvent(
                 booking.getId(),
                 Long.valueOf(booking.getEventId()),
                 Long.valueOf(booking.getUserId()),
-                booking.getTicketsCount()
+                ticketCounts
         ));
 
-        // 8. Tickets return to availability (Release tickets in event-service)
-        freeTickets(booking);
-
+//        freeTickets(booking);
         return ResponseEntity.ok("Booking cancelled successfully");
     }
 

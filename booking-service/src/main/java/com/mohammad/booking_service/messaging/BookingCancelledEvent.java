@@ -1,20 +1,22 @@
 package com.mohammad.booking_service.messaging;
 
+import java.util.Map;
+
 public class BookingCancelledEvent {
 
     private Long bookingId;
     private Long eventId;
     private Long userId;
-    private Integer quantity;
+    private Map<String, Integer> ticketTypes;
 
     public BookingCancelledEvent() {
     }
 
-    public BookingCancelledEvent(Long bookingId, Long eventId, Long userId, Integer quantity) {
+    public BookingCancelledEvent(Long bookingId, Long eventId, Long userId, Map<String, Integer> ticketTypes) {
         this.bookingId = bookingId;
         this.eventId = eventId;
         this.userId = userId;
-        this.quantity = quantity;
+        this.ticketTypes = ticketTypes;
     }
 
     public Long getBookingId() {
@@ -41,11 +43,11 @@ public class BookingCancelledEvent {
         this.userId = userId;
     }
 
-    public Integer getQuantity() {
-        return quantity;
+    public Map<String, Integer> getTicketTypes() {
+        return ticketTypes;
     }
 
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
+    public void setTicketTypes(Map<String, Integer> ticketTypes) {
+        this.ticketTypes = ticketTypes;
     }
 }

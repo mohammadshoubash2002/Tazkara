@@ -4,11 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(booking): publish booking cancelled events via RabbitMQ">
-      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/entity/BookingEventType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/entity/ProcessedBookingEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/repository/ProcessedBookingEventRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/service/ProcessedBookingEventService.java" afterDir="false" />
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(event): track processed booking events for idempotency">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingCancelledEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingCancelledEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/BookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/BookingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledEvent.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,7 +17,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="351" />
+    <option name="cachedIndexableFilesCount" value="355" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -190,6 +191,7 @@
     <MESSAGE value="chore(docker): add RabbitMQ service to docker compose" />
     <MESSAGE value="chore(rabbitmq): add AMQP dependencies and configuration for services" />
     <MESSAGE value="feat(booking): publish booking cancelled events via RabbitMQ" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(booking): publish booking cancelled events via RabbitMQ" />
+    <MESSAGE value="feat(event): track processed booking events for idempotency" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(event): track processed booking events for idempotency" />
   </component>
 </project>
