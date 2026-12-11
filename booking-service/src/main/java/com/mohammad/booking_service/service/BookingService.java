@@ -7,6 +7,7 @@ import com.mohammad.booking_service.entity.BookingStatus;
 import com.mohammad.booking_service.entity.Payment;
 import com.mohammad.booking_service.event.BookingStatusChangedEvent;
 import com.mohammad.booking_service.exception.*;
+import com.mohammad.booking_service.messaging.BookingCancelledEvent;
 import com.mohammad.booking_service.messaging.BookingCreatedEvent;
 import com.mohammad.booking_service.messaging.BookingEventPublisher;
 import com.mohammad.booking_service.repository.BookingItemRepository;
@@ -487,6 +488,12 @@ public class BookingService {
                 attendeeEmail,
                 "CANCELLED",
                 "Reason: " + booking.getCancellationReason()
+        ));
+
+        bookingEventPublisher.publishBookingCancelled(new BookingCancelledEvent(
+                booking.getId(),
+                Long.valueOf(booking.getEventId()),
+                Long.valueOf(booking.getUserId())
         ));
 
         // 8. Tickets return to availability (Release tickets in event-service)
