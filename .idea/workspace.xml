@@ -5,11 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(event): track processed booking events for idempotency">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingCancelledEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingCancelledEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/BookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/BookingService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/service/BookingEventInventoryService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledConsumer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/BookingCancelledEvent.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
