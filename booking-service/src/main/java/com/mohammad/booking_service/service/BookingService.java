@@ -7,6 +7,9 @@ import com.mohammad.booking_service.entity.BookingStatus;
 import com.mohammad.booking_service.entity.Payment;
 import com.mohammad.booking_service.event.BookingStatusChangedEvent;
 import com.mohammad.booking_service.exception.*;
+import com.mohammad.booking_service.messaging.BookingCancelledEvent;
+import com.mohammad.booking_service.messaging.BookingCreatedEvent;
+import com.mohammad.booking_service.messaging.BookingEventPublisher;
 import com.mohammad.booking_service.repository.BookingItemRepository;
 import com.mohammad.booking_service.repository.BookingRepository;
 import com.mohammad.booking_service.repository.PaymentRepository;
@@ -63,6 +66,9 @@ public class BookingService {
 
     @Autowired
     private ApplicationEventPublisher eventPublisher;
+
+    @Autowired
+    private BookingEventPublisher bookingEventPublisher;
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final String REFERENCE_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -186,6 +192,15 @@ public class BookingService {
                 .build();
 
         Booking savedBooking = bookingRepository.save(booking);
+
+        bookingEventPublisher.publishBookingCreated(
+                new BookingCreatedEvent(
+                        savedBooking.getId(),
+                        Long.valueOf(savedBooking.getEventId()),
+                        Long.valueOf(savedBooking.getUserId()),
+                        savedBooking.getTicketsCount()
+                )
+        );
 
         return new ResponseEntity<>(BookingResponse.from(savedBooking), HttpStatus.CREATED);
     }
@@ -475,9 +490,22 @@ public class BookingService {
                 "Reason: " + booking.getCancellationReason()
         ));
 
-        // 8. Tickets return to availability (Release tickets in event-service)
-        freeTickets(booking);
+        Map<String, Integer> ticketCounts = new HashMap<>();
 
+        if (booking.getItems() != null) {
+            for (BookingItem item : booking.getItems()) {
+                ticketCounts.merge(item.getTicketTypeName(), item.getQuantity(), Integer::sum);
+            }
+        }
+
+        bookingEventPublisher.publishBookingCancelled(new BookingCancelledEvent(
+                booking.getId(),
+                Long.valueOf(booking.getEventId()),
+                Long.valueOf(booking.getUserId()),
+                ticketCounts
+        ));
+
+//        freeTickets(booking);
         return ResponseEntity.ok("Booking cancelled successfully");
     }
 

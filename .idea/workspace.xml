@@ -1,27 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="" />
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(event): track processed booking events for idempotency">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="76" />
+    <option name="cachedIndexableFilesCount" value="356" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6,
-  "fromUser": false
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000678377259344" />
+      <entry key="MS500" value="1.3492429301268776" />
+      <entry key="S2" value="3.1336193271545194" />
+      <entry key="S5" value="4.1060067934614" />
+      <entry key="S10" value="4.523850815704924" />
+      <entry key="S30" value="4.840412942630483" />
+      <entry key="S60" value="5.313900628591916" />
+      <entry key="M2" value="8.774307677553361" />
+      <entry key="M5" value="25.977088092201555" />
+      <entry key="M10" value="52.57286979463406" />
+      <entry key="M15" value="71.00373277086392" />
+      <entry key="M30" value="99.54978279922443" />
+      <entry key="H1" value="119.57544852194692" />
+      <entry key="H2" value="131.5204269711445" />
+      <entry key="H4" value="138.0553627833829" />
+      <entry key="D1" value="143.8129268479101" />
+      <entry key="W1" value="144.82967644027826" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="6.316772205037332E-206" />
+      <entry key="S2" value="5.014258239424676E-52" />
+      <entry key="S5" value="3.118552143875264E-21" />
+      <entry key="S10" value="6.486963938943221E-11" />
+      <entry key="S30" value="5.950098000191077E-4" />
+      <entry key="S60" value="0.03417783308072473" />
+      <entry key="M2" value="0.26580106972789763" />
+      <entry key="M5" value="1.0959270199777686" />
+      <entry key="M10" value="2.2840574038253005" />
+      <entry key="M15" value="3.1564865891278835" />
+      <entry key="M30" value="4.583432671805029" />
+      <entry key="H1" value="5.629305751185604" />
+      <entry key="H2" value="6.267825457347074" />
+      <entry key="H4" value="6.62131975264007" />
+      <entry key="D1" value="6.93505673746084" />
+      <entry key="W1" value="6.990676482636157" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9527019259712447" />
+      <entry key="MS500" value="1.3358301667258923" />
+      <entry key="S2" value="3.1256037717081933" />
+      <entry key="S5" value="4.101796769004934" />
+      <entry key="S10" value="4.521530797143534" />
+      <entry key="S30" value="4.840151568373804" />
+      <entry key="S60" value="5.346600637199343" />
+      <entry key="M2" value="9.035181515674745" />
+      <entry key="M5" value="27.064134428184264" />
+      <entry key="M10" value="54.847675610777564" />
+      <entry key="M15" value="74.15188499887289" />
+      <entry key="M30" value="104.12738668219748" />
+      <entry key="H1" value="125.20126025098992" />
+      <entry key="H2" value="137.78633295495578" />
+      <entry key="H4" value="144.6756756747866" />
+      <entry key="D1" value="150.74780885982403" />
+      <entry key="W1" value="151.82032778772205" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3L4xxMLdjQ3XUuqS82RdsqwoPzk" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -35,11 +104,53 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "integrate-rabbitmq",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/mohammadshoubash/projects/Tazkara"
+    "last_opened_file_path": "/Users/mohammadshoubash/projects/Tazkara",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging" />
+      <recent name="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/dto/messaging" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Unnamed" type="MavenRunConfiguration" factoryName="Maven">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="cmdOptions" />
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list />
+            </option>
+            <option name="multimoduleDir" />
+            <option name="pomFileName" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="projectsCmdOptionValues">
+              <list />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -60,5 +171,23 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="chore(docker): add RabbitMQ service to docker compose" />
+    <MESSAGE value="chore(rabbitmq): add AMQP dependencies and configuration for services" />
+    <MESSAGE value="feat(booking): publish booking cancelled events via RabbitMQ" />
+    <MESSAGE value="feat(event): track processed booking events for idempotency" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(event): track processed booking events for idempotency" />
   </component>
 </project>

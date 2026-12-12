@@ -1,6 +1,6 @@
 # Tazkara - Event Ticketing & Reservation Platform
 
-**Tazkara** is a microservices-based event ticketing platform built with **Spring Boot 4**, **Spring Security (JWT)**, and **Docker**. It provides a complete event lifecycle: identity management, event creation, real-time ticket inventory with concurrency protection (zero overselling), booking holds with automatic expiration, and payment simulation.
+**Tazkara** is a microservices-based event ticketing platform built with **Spring Boot 4**, **Spring Security (JWT)**, **RabbitMQ**, and **Docker**. It provides a complete event lifecycle: identity management, event creation, real-time ticket inventory with concurrency protection (zero overselling), booking holds with automatic expiration, event-driven ticket release via RabbitMQ, and payment simulation.
 
 ---
 
@@ -12,13 +12,14 @@ The system uses the **Database-per-Service** pattern for loose coupling and serv
 
 ---
 
-## 🔌 Ports & Swagger Links
+## 🔌 Ports, Management & Swagger Links
 
-| Service | Port | Database (H2) | Swagger UI |
+| Service | Port | Database / Storage | UI / Swagger |
 | :--- | :---: | :--- | :--- |
 | **identity-service** | `8081` | `jdbc:h2:file:./data/identitydb` | [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html) |
 | **event-service** | `8082` | `jdbc:h2:file:./data/eventdb` | [http://localhost:8082/swagger-ui/index.html](http://localhost:8082/swagger-ui/index.html) |
 | **booking-service** | `8083` | `jdbc:h2:file:./data/bookingdb` | [http://localhost:8083/swagger-ui/index.html](http://localhost:8083/swagger-ui/index.html) |
+| **rabbitmq** | `5678` (AMQP `5672`) / `15672` | `rabbitmq-data` volume | [http://localhost:15672](http://localhost:15672) (`guest` / `guest`) |
 
 ---
 
@@ -72,16 +73,18 @@ cd booking-service && ./mvnw clean spring-boot:run
 ### 1. Synchronous vs. Asynchronous Interactions
 - **Synchronous (REST via `RestClient`)**:
   - Used for user-facing flows (login, event search, placing bookings, making payments).
-  - Used for inter-service data consistency: `booking-service` synchronously reserves inventory in `event-service` during booking creation, and `event-service` calls `booking-service` when an event is cancelled to trigger refunds.
+  - Used for immediate inventory reservation and expiry/event-cancellation flows: `booking-service` synchronously reserves inventory in `event-service` during booking creation and releases expired holds via REST, while `event-service` calls `booking-service` when an event is cancelled to trigger refunds.
 - **Asynchronous / Decoupled**:
+  - **RabbitMQ Messaging**: `booking-service` publishes `BookingCreatedEvent` and `BookingCancelledEvent` to the `booking.exchange` `DirectExchange` (routing keys `booking.created` and `booking.cancelled`). `event-service` consumes `booking.cancelled.queue` to asynchronously release cancelled ticket inventory with idempotency tracking (`ProcessedBookingEvent`), and consumes `booking.created.queue` for booking-created notifications.
   - **Background Expiry Task**: Overdue holds are cleaned up in the background without blocking users.
-  - **Domain Events (Spring Events)**: Booking status updates (`CONFIRMED`, `CANCELLED`, `EXPIRED`) fire `BookingStatusChangedEvent` handled by decoupled listeners for audit logging and email notifications.
+  - **Domain Events (Spring Events)**: Internal booking status updates (`CONFIRMED`, `CANCELLED`, `EXPIRED`) fire `BookingStatusChangedEvent` handled by decoupled listeners for audit logging and email notifications.
 
 ### 2. Inventory Cooperation (Event & Booking)
 - `event-service` is the single source of truth for event data and ticket quantities.
-- When an attendee books, `booking-service` calls `PUT /api/ticket-types/reserve` on `event-service`.
+- When an attendee books, `booking-service` calls `PUT /api/ticket-types/reserve` on `event-service` and publishes a `BookingCreatedEvent` to RabbitMQ.
 - `booking-service` captures a **price snapshot** at creation time. Any future price changes by the organizer do not affect existing bookings.
-- If a booking expires or is cancelled, `booking-service` calls `PUT /api/ticket-types/release` to return tickets to inventory.
+- When an attendee cancels a booking, `booking-service` publishes a `BookingCancelledEvent` (carrying ticket type counts) to RabbitMQ. `event-service` consumes it via `BookingCancelledConsumer` and delegates to `BookingEventInventoryService`, which checks `ProcessedBookingEventService` for idempotency before releasing the tickets and recording the event as processed.
+- When an unpaid booking hold expires, `booking-service` calls `PUT /api/ticket-types/release` to return tickets to inventory.
 
 ### 3. Overselling Prevention
 - High concurrency can cause overselling if multiple requests read the same ticket count at once.
@@ -116,6 +119,8 @@ cd booking-service && ./mvnw clean spring-boot:run
 | **Builder & DTO Pattern** | All services | Immutable transfer of data between layers and structured entity construction. |
 | **Scheduled Task** | `booking-service` | `@Scheduled` cron/fixed-rate job for automatic ticket release upon hold expiration. |
 | **Strategy & Factory** | `booking-service` | Strategy pattern is used for payment processing and factory pattern is used for creating payment processors. |
+| **Event-Driven Messaging (RabbitMQ)** | `booking-service`, `event-service` | `DirectExchange` (`booking.exchange`), durable queues (`booking.created.queue`, `booking.cancelled.queue`), and JSON serialization (`JacksonJsonMessageConverter`) decouple booking lifecycle events from inventory release. |
+| **Idempotent Consumer** | `event-service` | `ProcessedBookingEvent` tracks processed `(bookingId, eventType)` pairs so redelivered RabbitMQ messages never release tickets twice. |
 
 ---
 
@@ -131,5 +136,5 @@ cd booking-service && ./mvnw clean spring-boot:run
 
 ## ⚠️ Known Limitations
 
-- **In-Memory Message Bus**: Domain events use Spring's in-process event publisher instead of an external message broker (Kafka/RabbitMQ).
+- **In-Memory Internal Domain Events**: Cross-service booking events use RabbitMQ, while internal `BookingStatusChangedEvent` notifications (audit logging and email) still use Spring's in-process `ApplicationEventPublisher`.
 - **H2 File Database**: Uses embedded H2 databases suitable for development and demos rather than production-grade external databases (PostgreSQL/MySQL).
