@@ -79,6 +79,13 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Start of RabbiMQ -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-amqp</artifactId>
+		</dependency>
+		<!-- End of RabbitMQ -->
+
 		<!-- JWT -->
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
