@@ -6,10 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(api-gateway): aggregate service API docs in Swagger UI">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/config/OpenApiConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/OpenApiConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/identity-service/src/main/java/com/mohammad/identity_service/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/identity-service/src/main/java/com/mohammad/identity_service/config/OpenApiConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
