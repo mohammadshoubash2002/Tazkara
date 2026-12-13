@@ -15,6 +15,22 @@ services:
       networks:
         - default
 
+    api-gateway:
+      container_name: api-gateway
+      build: ./api-gateway
+      ports:
+        - "8080:8080"
+      depends_on:
+        - identity-service
+        - event-service
+        - booking-service
+      environment:
+        - IDENTITY_SERVICE_URL=http://identity-service:8081
+        - EVENT_SERVICE_URL=http://event-service:8082
+        - BOOKING_SERVICE_URL=http://booking-service:8083
+      networks:
+        - default
+
     identity-service:
       build: ./identity-service
       container_name: identity-service
