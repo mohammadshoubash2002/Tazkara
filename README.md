@@ -1,6 +1,6 @@
 # Tazkara - Event Ticketing & Reservation Platform
 
-**Tazkara** is a microservices-based event ticketing platform built with **Spring Boot 4**, **Spring Security (JWT)**, **RabbitMQ**, and **Docker**. It provides a complete event lifecycle: identity management, event creation, real-time ticket inventory with concurrency protection (zero overselling), booking holds with automatic expiration, event-driven ticket release via RabbitMQ, and payment simulation.
+**Tazkara** is a microservices-based event ticketing platform built with **Spring Boot 4**, **Spring Cloud Gateway**, **Spring Security (JWT)**, **RabbitMQ**, and **Docker**. It provides a complete event lifecycle: identity management, event creation, real-time ticket inventory with concurrency protection (zero overselling), booking holds with automatic expiration, event-driven ticket release via RabbitMQ, payment simulation, and a unified API Gateway with aggregated Swagger UI.
 
 ---
 
@@ -8,17 +8,20 @@
 
 The system uses the **Database-per-Service** pattern for loose coupling and service independence.
 
-![Architecture Diagram](https://lh3.googleusercontent.com/d/1LUepuitmGgxPVrXhYQepYnA1hl5RxNt3=w1200)
+![Architecture Diagram](https://lh3.googleusercontent.com/d/1CWXUHMUmYFTz6YHxKSXr1eNogujMfZt8=w1200)
 
 ---
 
 ## 🔌 Ports, Management & Swagger Links
 
+When running via Docker Compose, **`api-gateway` (`8080`)** is the single public HTTP entry point. The backend microservices (`identity-service`, `event-service`, `booking-service`) are exposed **internally only** on the Docker network (`expose`), and their Swagger docs are aggregated through the gateway.
+
 | Service | Port | Database / Storage | UI / Swagger |
 | :--- | :---: | :--- | :--- |
-| **identity-service** | `8081` | `jdbc:h2:file:./data/identitydb` | [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html) |
-| **event-service** | `8082` | `jdbc:h2:file:./data/eventdb` | [http://localhost:8082/swagger-ui/index.html](http://localhost:8082/swagger-ui/index.html) |
-| **booking-service** | `8083` | `jdbc:h2:file:./data/bookingdb` | [http://localhost:8083/swagger-ui/index.html](http://localhost:8083/swagger-ui/index.html) |
+| **api-gateway** | `8080` (Public) | — | [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) (Aggregated) |
+| **identity-service** | `8081` (Internal in Docker) | `jdbc:h2:file:./data/identitydb` | Via Gateway (`/identity/v3/api-docs`) |
+| **event-service** | `8082` (Internal in Docker) | `jdbc:h2:file:./data/eventdb` | Via Gateway (`/events/v3/api-docs`) |
+| **booking-service** | `8083` (Internal in Docker) | `jdbc:h2:file:./data/bookingdb` | Via Gateway (`/bookings/v3/api-docs`) |
 | **rabbitmq** | `5678` (AMQP `5672`) / `15672` | `rabbitmq-data` volume | [http://localhost:15672](http://localhost:15672) (`guest` / `guest`) |
 
 ---
@@ -42,6 +45,9 @@ cd event-service && ./mvnw clean spring-boot:run
 
 # Terminal 3: Booking Service
 cd booking-service && ./mvnw clean spring-boot:run
+
+# Terminal 4: API Gateway
+cd api-gateway && ./mvnw clean spring-boot:run
 ```
 
 ---
@@ -106,6 +112,14 @@ cd booking-service && ./mvnw clean spring-boot:run
   - If **payment wins**: status becomes `CONFIRMED`; the expiry job sees the status change and skips it.
   - If **expiry wins**: status becomes `EXPIRED` and tickets are freed; the payment endpoint sees `EXPIRED` and rejects the charge.
 
+### 7. API Gateway, Aggregated Docs & Network Isolation
+- **Single Entry Point**: `api-gateway` (Spring Cloud Gateway WebFlux on port `8080`) routes external requests by path:
+  - `/api/auth/**`, `/api/users/**` → `identity-service` (`8081`)
+  - `/api/events/**`, `/api/ticket-types/**` → `event-service` (`8082`)
+  - `/api/bookings/**`, `/api/payments/**` → `booking-service` (`8083`)
+- **Internal Service Isolation**: In `docker-compose.yml`, backend services use `expose` rather than host `ports`, keeping them unreachable from outside the Docker network except through `api-gateway`.
+- **Aggregated Swagger UI & CORS**: `api-gateway` rewrites `/identity/v3/api-docs`, `/events/v3/api-docs`, and `/bookings/v3/api-docs` to each service's `/v3/api-docs`, presenting all three APIs in one Swagger UI at `http://localhost:8080/swagger-ui.html`. Each service's `OpenApiConfig` sets the server URL to `/` so "Try it out" requests route through the gateway. Global CORS is configured at the gateway for `http://localhost:3000` and `http://localhost:5173`, and Actuator exposes `health`, `info`, and `gateway` endpoints.
+
 ---
 
 ## 🏗 Patterns Used & Where
@@ -121,6 +135,7 @@ cd booking-service && ./mvnw clean spring-boot:run
 | **Strategy & Factory** | `booking-service` | Strategy pattern is used for payment processing and factory pattern is used for creating payment processors. |
 | **Event-Driven Messaging (RabbitMQ)** | `booking-service`, `event-service` | `DirectExchange` (`booking.exchange`), durable queues (`booking.created.queue`, `booking.cancelled.queue`), and JSON serialization (`JacksonJsonMessageConverter`) decouple booking lifecycle events from inventory release. |
 | **Idempotent Consumer** | `event-service` | `ProcessedBookingEvent` tracks processed `(bookingId, eventType)` pairs so redelivered RabbitMQ messages never release tickets twice. |
+| **API Gateway** | `api-gateway` | Spring Cloud Gateway WebFlux provides path-based routing, aggregated OpenAPI/Swagger UI, global CORS, and network isolation for backend services. |
 
 ---
 
