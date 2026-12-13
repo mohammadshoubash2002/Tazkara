@@ -4,10 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="chore(docker): expose backend services internally">
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(api-gateway): aggregate service API docs in Swagger UI">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/config/OpenApiConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/OpenApiConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/identity-service/src/main/java/com/mohammad/identity_service/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/identity-service/src/main/java/com/mohammad/identity_service/config/OpenApiConfig.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,7 +17,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="391" />
+    <option name="cachedIndexableFilesCount" value="362" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -32,61 +34,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0073220488286063" />
-      <entry key="MS500" value="1.5403648443096478" />
-      <entry key="S2" value="3.115809959314997" />
-      <entry key="S5" value="4.177350566736099" />
-      <entry key="S10" value="5.216095394535512" />
-      <entry key="S30" value="8.329098760521003" />
-      <entry key="S60" value="12.728920120572313" />
-      <entry key="M2" value="25.225198184033726" />
-      <entry key="M5" value="59.946454982783884" />
-      <entry key="M10" value="104.09457663688224" />
-      <entry key="M15" value="142.56841119678495" />
-      <entry key="M30" value="223.9684575007958" />
-      <entry key="H1" value="300.5918800210994" />
-      <entry key="H2" value="355.0455707011499" />
-      <entry key="H4" value="387.79982419576197" />
-      <entry key="D1" value="418.46327620442395" />
-      <entry key="W1" value="424.05754387313766" />
+      <entry key="MS100" value="1.5136705966893718" />
+      <entry key="MS500" value="3.954215842964929" />
+      <entry key="S2" value="12.117012410438464" />
+      <entry key="S5" value="27.626141099609637" />
+      <entry key="S10" value="50.97285894411251" />
+      <entry key="S30" value="108.72568000526206" />
+      <entry key="S60" value="141.94018991501162" />
+      <entry key="M2" value="168.94137947274143" />
+      <entry key="M5" value="214.67778783700723" />
+      <entry key="M10" value="271.4895903776388" />
+      <entry key="M15" value="318.146504847027" />
+      <entry key="M30" value="417.548958614044" />
+      <entry key="H1" value="515.6652590914197" />
+      <entry key="H2" value="588.3227334974531" />
+      <entry key="H4" value="633.1396015537915" />
+      <entry key="D1" value="675.8153724647098" />
+      <entry key="W1" value="683.6739141633257" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0431061136930538E-137" />
-      <entry key="S5" value="2.2919807742926344E-55" />
-      <entry key="S10" value="7.642106880575327E-28" />
-      <entry key="S30" value="1.8632050967079166E-9" />
-      <entry key="S60" value="7.465939635545288E-5" />
-      <entry key="M2" value="0.015473791354612281" />
-      <entry key="M5" value="0.46023301161886365" />
-      <entry key="M10" value="1.7417149769252616" />
-      <entry key="M15" value="2.9867211218405654" />
-      <entry key="M30" value="5.723496362815755" />
-      <entry key="H1" value="8.416817393752067" />
-      <entry key="H2" value="10.393490124652173" />
-      <entry key="H4" value="11.605043491738535" />
-      <entry key="D1" value="12.753480850708401" />
-      <entry key="W1" value="12.964421196583427" />
+      <entry key="S2" value="4.170626121503526E-243" />
+      <entry key="S5" value="1.5884007285872644E-97" />
+      <entry key="S10" value="6.3619120504596765E-49" />
+      <entry key="S30" value="1.752745448687237E-16" />
+      <entry key="S60" value="2.289884442287527E-8" />
+      <entry key="M2" value="2.709950029783866E-4" />
+      <entry key="M5" value="0.09126906154325189" />
+      <entry key="M10" value="0.7756217794490804" />
+      <entry key="M15" value="1.7417130776099934" />
+      <entry key="M30" value="4.370713917299389" />
+      <entry key="H1" value="7.355181430560066" />
+      <entry key="H2" value="9.715924921211478" />
+      <entry key="H4" value="11.220394938400917" />
+      <entry key="D1" value="12.682035453376844" />
+      <entry key="W1" value="12.954020901284386" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9083235370263084" />
-      <entry key="MS500" value="1.5165370778204408" />
-      <entry key="S2" value="3.107800325380784" />
-      <entry key="S5" value="4.162546425157342" />
-      <entry key="S10" value="5.173819039160496" />
-      <entry key="S30" value="8.272306223445517" />
-      <entry key="S60" value="12.686573147664696" />
-      <entry key="M2" value="25.213101339648304" />
-      <entry key="M5" value="60.391808951538096" />
-      <entry key="M10" value="105.82600236009687" />
-      <entry key="M15" value="145.54627325624574" />
-      <entry key="M30" value="229.68504739911802" />
-      <entry key="H1" value="309.0039356250423" />
-      <entry key="H2" value="365.43618698870563" />
-      <entry key="H4" value="399.40327817432484" />
-      <entry key="D1" value="431.2164679059341" />
-      <entry key="W1" value="437.02192312540564" />
+      <entry key="MS100" value="1.4684091975152485" />
+      <entry key="MS500" value="3.9348624015414586" />
+      <entry key="S2" value="12.103216516630487" />
+      <entry key="S5" value="27.613330204320178" />
+      <entry key="S10" value="50.96100473915603" />
+      <entry key="S30" value="108.71717331893969" />
+      <entry key="S60" value="141.93458700961116" />
+      <entry key="M2" value="168.93781464334893" />
+      <entry key="M5" value="214.7644512825346" />
+      <entry key="M10" value="272.2596957868277" />
+      <entry key="M15" value="319.88239694486276" />
+      <entry key="M30" value="421.914052347983" />
+      <entry key="H1" value="523.0161010178626" />
+      <entry key="H2" value="598.0358813605036" />
+      <entry key="H4" value="644.3584140159793" />
+      <entry key="D1" value="688.4971127295327" />
+      <entry key="W1" value="696.6278920585069" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -193,6 +195,7 @@
     <MESSAGE value="docs: update architecture diagram in README" />
     <MESSAGE value="feat(api-gateway): configure routes and Docker setup" />
     <MESSAGE value="chore(docker): expose backend services internally" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore(docker): expose backend services internally" />
+    <MESSAGE value="feat(api-gateway): aggregate service API docs in Swagger UI" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(api-gateway): aggregate service API docs in Swagger UI" />
   </component>
 </project>
