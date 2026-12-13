@@ -4,13 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="docs: update architecture diagram in README">
-      <change afterPath="$PROJECT_DIR$/api-gateway/Dockerfile" afterDir="false" />
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="chore(docker): expose backend services internally">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/src/test/java/com/mohammad/api_gateway/ApiGatewayApplicationTests.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,61 +32,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4967460920977721E-58" />
-      <entry key="MS500" value="2.7228870509001165E-12" />
-      <entry key="S2" value="0.0012845689097838258" />
-      <entry key="S5" value="0.0697433754599855" />
-      <entry key="S10" value="0.26408971100742545" />
-      <entry key="S30" value="0.641620174966971" />
-      <entry key="S60" value="0.8509901010061363" />
-      <entry key="M2" value="2.71904055217099" />
-      <entry key="M5" value="22.170789507398275" />
-      <entry key="M10" value="64.91525784979427" />
-      <entry key="M15" value="101.33207393642179" />
-      <entry key="M30" value="168.8462279669275" />
-      <entry key="H1" value="224.4525299733935" />
-      <entry key="H2" value="260.90255401740495" />
-      <entry key="H4" value="281.8877324021593" />
-      <entry key="D1" value="300.9900196438098" />
-      <entry key="W1" value="304.4231365014768" />
+      <entry key="MS100" value="1.0073220488286063" />
+      <entry key="MS500" value="1.5403648443096478" />
+      <entry key="S2" value="3.115809959314997" />
+      <entry key="S5" value="4.177350566736099" />
+      <entry key="S10" value="5.216095394535512" />
+      <entry key="S30" value="8.329098760521003" />
+      <entry key="S60" value="12.728920120572313" />
+      <entry key="M2" value="25.225198184033726" />
+      <entry key="M5" value="59.946454982783884" />
+      <entry key="M10" value="104.09457663688224" />
+      <entry key="M15" value="142.56841119678495" />
+      <entry key="M30" value="223.9684575007958" />
+      <entry key="H1" value="300.5918800210994" />
+      <entry key="H2" value="355.0455707011499" />
+      <entry key="H4" value="387.79982419576197" />
+      <entry key="D1" value="418.46327620442395" />
+      <entry key="W1" value="424.05754387313766" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000247884799132" />
-      <entry key="S2" value="1.0752982952879244" />
-      <entry key="S5" value="1.4638317308137698" />
-      <entry key="S10" value="1.93131538719126" />
-      <entry key="S30" value="2.537897207933466" />
-      <entry key="S60" value="2.755441254701281" />
-      <entry key="M2" value="2.9726931181616987" />
-      <entry key="M5" value="3.7705013705883066" />
-      <entry key="M10" value="4.985259325398708" />
-      <entry key="M15" value="6.020997571941142" />
-      <entry key="M30" value="8.126401966439492" />
-      <entry key="H1" value="10.029201334514696" />
-      <entry key="H2" value="11.345421365808345" />
-      <entry key="H4" value="12.124850252171411" />
-      <entry key="D1" value="12.846958945725222" />
-      <entry key="W1" value="12.977953633393987" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.0431061136930538E-137" />
+      <entry key="S5" value="2.2919807742926344E-55" />
+      <entry key="S10" value="7.642106880575327E-28" />
+      <entry key="S30" value="1.8632050967079166E-9" />
+      <entry key="S60" value="7.465939635545288E-5" />
+      <entry key="M2" value="0.015473791354612281" />
+      <entry key="M5" value="0.46023301161886365" />
+      <entry key="M10" value="1.7417149769252616" />
+      <entry key="M15" value="2.9867211218405654" />
+      <entry key="M30" value="5.723496362815755" />
+      <entry key="H1" value="8.416817393752067" />
+      <entry key="H2" value="10.393490124652173" />
+      <entry key="H4" value="11.605043491738535" />
+      <entry key="D1" value="12.753480850708401" />
+      <entry key="W1" value="12.964421196583427" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.05219299496427307" />
-      <entry key="MS500" value="0.5540282291727902" />
-      <entry key="S2" value="0.9260292564597226" />
-      <entry key="S5" value="1.4269863631945372" />
-      <entry key="S10" value="2.101481003043802" />
-      <entry key="S30" value="3.1255436869094386" />
-      <entry key="S60" value="3.5748527353413917" />
-      <entry key="M2" value="5.673917776540569" />
-      <entry key="M5" value="25.93140270174071" />
-      <entry key="M10" value="69.8925386169973" />
-      <entry key="M15" value="107.3456438047614" />
-      <entry key="M30" value="176.9666314796435" />
-      <entry key="H1" value="234.4776850787015" />
-      <entry key="H2" value="272.24559104516766" />
-      <entry key="H4" value="294.0112838982077" />
-      <entry key="D1" value="313.83674571805943" />
-      <entry key="W1" value="317.40105644289395" />
+      <entry key="MS100" value="0.9083235370263084" />
+      <entry key="MS500" value="1.5165370778204408" />
+      <entry key="S2" value="3.107800325380784" />
+      <entry key="S5" value="4.162546425157342" />
+      <entry key="S10" value="5.173819039160496" />
+      <entry key="S30" value="8.272306223445517" />
+      <entry key="S60" value="12.686573147664696" />
+      <entry key="M2" value="25.213101339648304" />
+      <entry key="M5" value="60.391808951538096" />
+      <entry key="M10" value="105.82600236009687" />
+      <entry key="M15" value="145.54627325624574" />
+      <entry key="M30" value="229.68504739911802" />
+      <entry key="H1" value="309.0039356250423" />
+      <entry key="H2" value="365.43618698870563" />
+      <entry key="H4" value="399.40327817432484" />
+      <entry key="D1" value="431.2164679059341" />
+      <entry key="W1" value="437.02192312540564" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -193,6 +190,9 @@
     <MESSAGE value="chore(rabbitmq): add AMQP dependencies and configuration for services" />
     <MESSAGE value="feat(booking): publish booking cancelled events via RabbitMQ" />
     <MESSAGE value="feat(event): track processed booking events for idempotency" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(event): track processed booking events for idempotency" />
+    <MESSAGE value="docs: update architecture diagram in README" />
+    <MESSAGE value="feat(api-gateway): configure routes and Docker setup" />
+    <MESSAGE value="chore(docker): expose backend services internally" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore(docker): expose backend services internally" />
   </component>
 </project>
