@@ -9,8 +9,11 @@ public class BookingEventPublisher {
 
     private final RabbitTemplate rabbitTemplate;
 
-    @Value("${app.rabbitmq.exchange}")
-    private String exchange;
+    @Value("${app.rabbitmq.booking.exchange}")
+    private String bookingExchange;
+
+    @Value("${app.rabbitmq.payment.exchange}")
+    private String paymentExchange;
 
     @Value("${app.rabbitmq.booking-created-routing-key}")
     private String bookingCreatedRoutingKey;
@@ -18,15 +21,22 @@ public class BookingEventPublisher {
     @Value("${app.rabbitmq.booking-cancelled-routing-key}")
     private String bookingCancelledRoutingKey;
 
+    @Value("${app.rabbitmq.payment-completed-routing-key}")
+    private String paymentCompletedRoutingKey;
+
     public BookingEventPublisher(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
     }
 
     public void publishBookingCreated(BookingCreatedEvent event) {
-        rabbitTemplate.convertAndSend(exchange, bookingCreatedRoutingKey, event);
+        rabbitTemplate.convertAndSend(bookingExchange, bookingCreatedRoutingKey, event);
     }
 
     public void publishBookingCancelled(BookingCancelledEvent event) {
-        rabbitTemplate.convertAndSend(exchange, bookingCancelledRoutingKey, event);
+        rabbitTemplate.convertAndSend(bookingExchange, bookingCancelledRoutingKey, event);
+    }
+
+    public void publishPaymentCompleted(PaymentCompletedEvent event) {
+        rabbitTemplate.convertAndSend(paymentExchange, paymentCompletedRoutingKey, event);
     }
 }
