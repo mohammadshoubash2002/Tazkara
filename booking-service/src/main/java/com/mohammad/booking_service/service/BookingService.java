@@ -82,6 +82,7 @@ public class BookingService {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final String REFERENCE_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
+    @Transactional
     public ResponseEntity<BookingResponse> addBooking(Integer eventId, AddBookingRequest addBookingRequest, String token) {
         RestClient restClient = RestClient.create();
 
