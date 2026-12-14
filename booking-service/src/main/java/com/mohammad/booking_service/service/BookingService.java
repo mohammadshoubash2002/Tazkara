@@ -70,6 +70,15 @@ public class BookingService {
     @Autowired
     private BookingEventPublisher bookingEventPublisher;
 
+    @Autowired
+    private OutboxService outboxService;
+
+    @Value("${app.rabbitmq.booking-created-routing-key}")
+    private String bookingCreatedRoutingKey;
+
+    @Value("${app.rabbitmq.booking-cancelled-routing-key}")
+    private String bookingCancelledRoutingKey;
+
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final String REFERENCE_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
@@ -193,7 +202,11 @@ public class BookingService {
 
         Booking savedBooking = bookingRepository.save(booking);
 
-        bookingEventPublisher.publishBookingCreated(
+        outboxService.saveEvent(
+                "BOOKING",
+                savedBooking.getId(),
+                "BOOKING_CREATED",
+                bookingCreatedRoutingKey,
                 new BookingCreatedEvent(
                         savedBooking.getId(),
                         Long.valueOf(savedBooking.getEventId()),
@@ -201,6 +214,15 @@ public class BookingService {
                         savedBooking.getTicketsCount()
                 )
         );
+
+//        bookingEventPublisher.publishBookingCreated(
+//                new BookingCreatedEvent(
+//                        savedBooking.getId(),
+//                        Long.valueOf(savedBooking.getEventId()),
+//                        Long.valueOf(savedBooking.getUserId()),
+//                        savedBooking.getTicketsCount()
+//                )
+//        );
 
         return new ResponseEntity<>(BookingResponse.from(savedBooking), HttpStatus.CREATED);
     }
@@ -498,12 +520,25 @@ public class BookingService {
             }
         }
 
-        bookingEventPublisher.publishBookingCancelled(new BookingCancelledEvent(
+        outboxService.saveEvent(
+                "BOOKING",
                 booking.getId(),
-                Long.valueOf(booking.getEventId()),
-                Long.valueOf(booking.getUserId()),
-                ticketCounts
-        ));
+                "BOOKING_CANCELLED",
+                bookingCancelledRoutingKey,
+                new BookingCancelledEvent(
+                        booking.getId(),
+                        Long.valueOf(booking.getEventId()),
+                        Long.valueOf(booking.getUserId()),
+                        ticketCounts
+                )
+        );
+
+//        bookingEventPublisher.publishBookingCancelled(new BookingCancelledEvent(
+//                booking.getId(),
+//                Long.valueOf(booking.getEventId()),
+//                Long.valueOf(booking.getUserId()),
+//                ticketCounts
+//        ));
 
 //        freeTickets(booking);
         return ResponseEntity.ok("Booking cancelled successfully");

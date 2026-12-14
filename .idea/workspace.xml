@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(api-gateway): aggregate service API docs in Swagger UI">
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(event): configure RabbitMQ DLQ and retry mechanism">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
@@ -14,7 +14,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="362" />
+    <option name="cachedIndexableFilesCount" value="386" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -31,61 +31,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5136705966893718" />
-      <entry key="MS500" value="3.954215842964929" />
-      <entry key="S2" value="12.117012410438464" />
-      <entry key="S5" value="27.626141099609637" />
-      <entry key="S10" value="50.97285894411251" />
-      <entry key="S30" value="108.72568000526206" />
-      <entry key="S60" value="141.94018991501162" />
-      <entry key="M2" value="168.94137947274143" />
-      <entry key="M5" value="214.67778783700723" />
-      <entry key="M10" value="271.4895903776388" />
-      <entry key="M15" value="318.146504847027" />
-      <entry key="M30" value="417.548958614044" />
-      <entry key="H1" value="515.6652590914197" />
-      <entry key="H2" value="588.3227334974531" />
-      <entry key="H4" value="633.1396015537915" />
-      <entry key="D1" value="675.8153724647098" />
-      <entry key="W1" value="683.6739141633257" />
+      <entry key="MS100" value="1.721964597761248" />
+      <entry key="MS500" value="1.9369214468724256" />
+      <entry key="S2" value="1.9838429889437792" />
+      <entry key="S5" value="1.9935127701082382" />
+      <entry key="S10" value="2.0015225589618666" />
+      <entry key="S30" value="3.041468154250857" />
+      <entry key="S60" value="7.2714367006019405" />
+      <entry key="M2" value="14.303616325369836" />
+      <entry key="M5" value="24.58340004395054" />
+      <entry key="M10" value="50.055068295443604" />
+      <entry key="M15" value="93.28870652558004" />
+      <entry key="M30" value="243.1770642893222" />
+      <entry key="H1" value="457.2154668163275" />
+      <entry key="H2" value="655.7323953460761" />
+      <entry key="H4" value="794.9625279835512" />
+      <entry key="D1" value="939.4024775759198" />
+      <entry key="W1" value="967.2604880683172" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.170626121503526E-243" />
-      <entry key="S5" value="1.5884007285872644E-97" />
-      <entry key="S10" value="6.3619120504596765E-49" />
-      <entry key="S30" value="1.752745448687237E-16" />
-      <entry key="S60" value="2.289884442287527E-8" />
-      <entry key="M2" value="2.709950029783866E-4" />
-      <entry key="M5" value="0.09126906154325189" />
-      <entry key="M10" value="0.7756217794490804" />
-      <entry key="M15" value="1.7417130776099934" />
-      <entry key="M30" value="4.370713917299389" />
-      <entry key="H1" value="7.355181430560066" />
-      <entry key="H2" value="9.715924921211478" />
-      <entry key="H4" value="11.220394938400917" />
-      <entry key="D1" value="12.682035453376844" />
-      <entry key="W1" value="12.954020901284386" />
+      <entry key="MS100" value="2.239029040162896E-266" />
+      <entry key="MS500" value="7.414453342028228E-54" />
+      <entry key="S2" value="5.79994884622764E-14" />
+      <entry key="S5" value="6.89817425455535E-6" />
+      <entry key="S10" value="0.0037338768319255308" />
+      <entry key="S30" value="0.28997408691431625" />
+      <entry key="S60" value="0.9137323327013904" />
+      <entry key="M2" value="1.6462212128767546" />
+      <entry key="M5" value="2.3571198424732294" />
+      <entry key="M10" value="2.6991271188218233" />
+      <entry key="M15" value="2.9775760994346427" />
+      <entry key="M30" value="4.33019313550722" />
+      <entry key="H1" value="7.259078742914958" />
+      <entry key="H2" value="10.667234890579198" />
+      <entry key="H4" value="13.340004926721942" />
+      <entry key="D1" value="16.306658984917007" />
+      <entry key="W1" value="16.898683226504378" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4684091975152485" />
-      <entry key="MS500" value="3.9348624015414586" />
-      <entry key="S2" value="12.103216516630487" />
-      <entry key="S5" value="27.613330204320178" />
-      <entry key="S10" value="50.96100473915603" />
-      <entry key="S30" value="108.71717331893969" />
-      <entry key="S60" value="141.93458700961116" />
-      <entry key="M2" value="168.93781464334893" />
-      <entry key="M5" value="214.7644512825346" />
-      <entry key="M10" value="272.2596957868277" />
-      <entry key="M15" value="319.88239694486276" />
-      <entry key="M30" value="421.914052347983" />
-      <entry key="H1" value="523.0161010178626" />
-      <entry key="H2" value="598.0358813605036" />
-      <entry key="H4" value="644.3584140159793" />
-      <entry key="D1" value="688.4971127295327" />
-      <entry key="W1" value="696.6278920585069" />
+      <entry key="MS100" value="1.617824912937848" />
+      <entry key="MS500" value="1.9129052894832248" />
+      <entry key="S2" value="1.9776647012090147" />
+      <entry key="S5" value="1.9910330979635928" />
+      <entry key="S10" value="2.003761666346194" />
+      <entry key="S30" value="3.32396020904913" />
+      <entry key="S60" value="8.172420035184166" />
+      <entry key="M2" value="15.937125529560925" />
+      <entry key="M5" value="26.932115032002685" />
+      <entry key="M10" value="52.748321501419866" />
+      <entry key="M15" value="96.26092307529596" />
+      <entry key="M30" value="247.5018327593657" />
+      <entry key="H1" value="464.46954964731316" />
+      <entry key="H2" value="666.3959551012553" />
+      <entry key="H4" value="808.3002574745227" />
+      <entry key="D1" value="955.7086786802236" />
+      <entry key="W1" value="984.1591036731297" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -105,7 +105,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;adding-api-gateway&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;integrate-rabbitmq&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/mohammadshoubash/projects/Tazkara&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -113,7 +113,8 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;ml.llm.LLMThirdPartyAiProvidersConfigurable&quot;
   }
 }</component>
   <component name="RecentsManager">
@@ -193,6 +194,12 @@
     <MESSAGE value="feat(api-gateway): configure routes and Docker setup" />
     <MESSAGE value="chore(docker): expose backend services internally" />
     <MESSAGE value="feat(api-gateway): aggregate service API docs in Swagger UI" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(api-gateway): aggregate service API docs in Swagger UI" />
+    <MESSAGE value="feat(api-gateway): configure routes and Swagger docs" />
+    <MESSAGE value="feat(event): configure RabbitMQ DLQ and retry mechanism" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(event): configure RabbitMQ DLQ and retry mechanism" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

@@ -8,20 +8,20 @@
 
 The system uses the **Database-per-Service** pattern for loose coupling and service independence.
 
-![Architecture Diagram](https://lh3.googleusercontent.com/d/1CWXUHMUmYFTz6YHxKSXr1eNogujMfZt8=w1200)
+![Architecture Diagram](https://lh3.googleusercontent.com/d/16NWgwr59ev7CoryRX-bbhmaLwNAdd_tb=w1200)
 
 ---
 
 ## 🔌 Ports, Management & Swagger Links
 
-When running via Docker Compose, **`api-gateway` (`8080`)** is the single public HTTP entry point. The backend microservices (`identity-service`, `event-service`, `booking-service`) are exposed **internally only** on the Docker network (`expose`), and their Swagger docs are aggregated through the gateway.
+When running via Docker Compose, **`api-gateway` (`8080`)** is the unified HTTP entry point with aggregated Swagger UI, while the backend microservices (`identity-service`, `event-service`, `booking-service`) also publish their ports (`8081`, `8082`, `8083`) for direct access and debugging.
 
 | Service | Port | Database / Storage | UI / Swagger |
 | :--- | :---: | :--- | :--- |
-| **api-gateway** | `8080` (Public) | — | [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) (Aggregated) |
-| **identity-service** | `8081` (Internal in Docker) | `jdbc:h2:file:./data/identitydb` | Via Gateway (`/identity/v3/api-docs`) |
-| **event-service** | `8082` (Internal in Docker) | `jdbc:h2:file:./data/eventdb` | Via Gateway (`/events/v3/api-docs`) |
-| **booking-service** | `8083` (Internal in Docker) | `jdbc:h2:file:./data/bookingdb` | Via Gateway (`/bookings/v3/api-docs`) |
+| **api-gateway** | `8080` | — | [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) (Aggregated) |
+| **identity-service** | `8081` | `jdbc:h2:file:./data/identitydb` | [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html) or `/identity/v3/api-docs` |
+| **event-service** | `8082` | `jdbc:h2:file:./data/eventdb` | [http://localhost:8082/swagger-ui/index.html](http://localhost:8082/swagger-ui/index.html) or `/events/v3/api-docs` |
+| **booking-service** | `8083` | `jdbc:h2:file:./data/bookingdb` | [http://localhost:8083/swagger-ui/index.html](http://localhost:8083/swagger-ui/index.html) or `/bookings/v3/api-docs` |
 | **rabbitmq** | `5678` (AMQP `5672`) / `15672` | `rabbitmq-data` volume | [http://localhost:15672](http://localhost:15672) (`guest` / `guest`) |
 
 ---
@@ -81,7 +81,8 @@ cd api-gateway && ./mvnw clean spring-boot:run
   - Used for user-facing flows (login, event search, placing bookings, making payments).
   - Used for immediate inventory reservation and expiry/event-cancellation flows: `booking-service` synchronously reserves inventory in `event-service` during booking creation and releases expired holds via REST, while `event-service` calls `booking-service` when an event is cancelled to trigger refunds.
 - **Asynchronous / Decoupled**:
-  - **RabbitMQ Messaging**: `booking-service` publishes `BookingCreatedEvent` and `BookingCancelledEvent` to the `booking.exchange` `DirectExchange` (routing keys `booking.created` and `booking.cancelled`). `event-service` consumes `booking.cancelled.queue` to asynchronously release cancelled ticket inventory with idempotency tracking (`ProcessedBookingEvent`), and consumes `booking.created.queue` for booking-created notifications.
+  - **Transactional Outbox & RabbitMQ Messaging**: `booking-service` (`BookingService`, `PaymentService`) persists `OutboxEvent` records (`BookingCreatedEvent`, `BookingCancelledEvent`, `PaymentCompletedEvent`) in the same database transaction as the business change via `OutboxService`. `OutboxEventPublisher` polls pending events every 5 seconds (batch size 50, exponential backoff up to 10 retries) and publishes them to `booking.exchange` (`DirectExchange`).
+  - **Idempotent Consumers, Retries & DLQ**: `event-service` consumes `booking.created.queue`, `booking.cancelled.queue`, and `payment.completed.queue` with `ProcessedBookingEvent` idempotency tracking. Listener retries are enabled (`max-attempts=3`, exponential backoff from `1s` to `10s`) with `default-requeue-rejected=false`, routing failed messages to `booking.dlx` dead-letter queues (`booking.created.dlq`, `booking.cancelled.dlq`, `payment.completed.dlq`).
   - **Background Expiry Task**: Overdue holds are cleaned up in the background without blocking users.
   - **Domain Events (Spring Events)**: Internal booking status updates (`CONFIRMED`, `CANCELLED`, `EXPIRED`) fire `BookingStatusChangedEvent` handled by decoupled listeners for audit logging and email notifications.
 
@@ -112,12 +113,12 @@ cd api-gateway && ./mvnw clean spring-boot:run
   - If **payment wins**: status becomes `CONFIRMED`; the expiry job sees the status change and skips it.
   - If **expiry wins**: status becomes `EXPIRED` and tickets are freed; the payment endpoint sees `EXPIRED` and rejects the charge.
 
-### 7. API Gateway, Aggregated Docs & Network Isolation
+### 7. API Gateway, Aggregated Docs & Port Mapping
 - **Single Entry Point**: `api-gateway` (Spring Cloud Gateway WebFlux on port `8080`) routes external requests by path:
   - `/api/auth/**`, `/api/users/**` → `identity-service` (`8081`)
   - `/api/events/**`, `/api/ticket-types/**` → `event-service` (`8082`)
   - `/api/bookings/**`, `/api/payments/**` → `booking-service` (`8083`)
-- **Internal Service Isolation**: In `docker-compose.yml`, backend services use `expose` rather than host `ports`, keeping them unreachable from outside the Docker network except through `api-gateway`.
+- **Docker Port Mapping**: In `docker-compose.yml`, `api-gateway` (`8080`) serves as the unified gateway while `identity-service` (`8081`), `event-service` (`8082`), and `booking-service` (`8083`) also map their ports to the host for direct service access.
 - **Aggregated Swagger UI & CORS**: `api-gateway` rewrites `/identity/v3/api-docs`, `/events/v3/api-docs`, and `/bookings/v3/api-docs` to each service's `/v3/api-docs`, presenting all three APIs in one Swagger UI at `http://localhost:8080/swagger-ui.html`. Each service's `OpenApiConfig` sets the server URL to `/` so "Try it out" requests route through the gateway. Global CORS is configured at the gateway for `http://localhost:3000` and `http://localhost:5173`, and Actuator exposes `health`, `info`, and `gateway` endpoints.
 
 ---
@@ -133,9 +134,11 @@ cd api-gateway && ./mvnw clean spring-boot:run
 | **Builder & DTO Pattern** | All services | Immutable transfer of data between layers and structured entity construction. |
 | **Scheduled Task** | `booking-service` | `@Scheduled` cron/fixed-rate job for automatic ticket release upon hold expiration. |
 | **Strategy & Factory** | `booking-service` | Strategy pattern is used for payment processing and factory pattern is used for creating payment processors. |
-| **Event-Driven Messaging (RabbitMQ)** | `booking-service`, `event-service` | `DirectExchange` (`booking.exchange`), durable queues (`booking.created.queue`, `booking.cancelled.queue`), and JSON serialization (`JacksonJsonMessageConverter`) decouple booking lifecycle events from inventory release. |
-| **Idempotent Consumer** | `event-service` | `ProcessedBookingEvent` tracks processed `(bookingId, eventType)` pairs so redelivered RabbitMQ messages never release tickets twice. |
-| **API Gateway** | `api-gateway` | Spring Cloud Gateway WebFlux provides path-based routing, aggregated OpenAPI/Swagger UI, global CORS, and network isolation for backend services. |
+| **Event-Driven Messaging (RabbitMQ)** | `booking-service`, `event-service` | `DirectExchange` (`booking.exchange`), durable queues (`booking.created.queue`, `booking.cancelled.queue`, `payment.completed.queue`), and JSON serialization (`JacksonJsonMessageConverter`) decouple booking and payment lifecycle events from inventory processing. |
+| **Transactional Outbox** | `booking-service` | `OutboxEvent` and `OutboxEventPublisher` persist events atomically with business transactions and publish them reliably to RabbitMQ with exponential-backoff retries. |
+| **Dead-Letter Queue (DLQ) & Retry** | `event-service` | Failed messages are retried up to 3 times with exponential backoff before routing via `booking.dlx` to `booking.created.dlq`, `booking.cancelled.dlq`, and `payment.completed.dlq`. |
+| **Idempotent Consumer** | `event-service` | `ProcessedBookingEvent` tracks processed `(bookingId, eventType)` pairs so redelivered RabbitMQ messages never process twice. |
+| **API Gateway** | `api-gateway` | Spring Cloud Gateway WebFlux provides path-based routing, aggregated OpenAPI/Swagger UI, and global CORS. |
 
 ---
 

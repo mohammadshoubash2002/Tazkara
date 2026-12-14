@@ -41,4 +41,22 @@ public class BookingEventInventoryService {
                 BookingEventType.BOOKING_CANCELLED
         );
     }
+
+    @Transactional
+    public void handlePaymentCompleted(com.mohammad.event_service.messaging.PaymentCompletedEvent event) {
+        // this is a test for DLQ integration
+        // throw new RuntimeException("Payment completed event already processed");
+
+        if (processedBookingEventService.alreadyProcessed(
+                event.getBookingId(),
+                BookingEventType.BOOKING_CANCELLED
+        )) {
+            return;
+        }
+
+        processedBookingEventService.markAsProcessed(
+                event.getBookingId(),
+                BookingEventType.PAYMENT_COMPLETED
+        );
+    }
 }
