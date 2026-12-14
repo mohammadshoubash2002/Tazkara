@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(api-gateway): configure routes and Swagger docs">
-      <change afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/PaymentCompletedEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/messaging/PaymentCompletedEvent.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingEventPublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging/BookingEventPublisher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/PaymentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/service/PaymentService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/booking-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/RabbitMqConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/java/com/mohammad/event_service/config/RabbitMqConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,7 +15,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="370" />
+    <option name="cachedIndexableFilesCount" value="372" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -35,61 +32,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.645186912563945" />
-      <entry key="MS500" value="2.7142078433130745" />
-      <entry key="S2" value="7.658734374743778" />
-      <entry key="S5" value="14.56912561761883" />
-      <entry key="S10" value="25.762593854778462" />
-      <entry key="S30" value="79.77022335128069" />
-      <entry key="S60" value="126.5304790249393" />
-      <entry key="M2" value="167.80716683880192" />
-      <entry key="M5" value="225.37414471465965" />
-      <entry key="M10" value="286.97915067039315" />
-      <entry key="M15" value="335.4773033443" />
-      <entry key="M30" value="437.16237015522034" />
-      <entry key="H1" value="536.9542732938218" />
-      <entry key="H2" value="610.7756575925678" />
-      <entry key="H4" value="656.306979134789" />
-      <entry key="D1" value="699.6672246319448" />
-      <entry key="W1" value="707.652503489117" />
+      <entry key="MS100" value="1.0060463111712792" />
+      <entry key="MS500" value="1.452797782716611" />
+      <entry key="S2" value="2.966390936777155" />
+      <entry key="S5" value="3.967898246752425" />
+      <entry key="S10" value="4.43748128726712" />
+      <entry key="S30" value="4.80100476646531" />
+      <entry key="S60" value="4.899004600616085" />
+      <entry key="M2" value="5.003434144197538" />
+      <entry key="M5" value="13.065903578984967" />
+      <entry key="M10" value="59.37942502086941" />
+      <entry key="M15" value="120.83256714597019" />
+      <entry key="M30" value="290.49012523288764" />
+      <entry key="H1" value="497.76524068474515" />
+      <entry key="H2" value="674.932057868213" />
+      <entry key="H4" value="794.0157456844338" />
+      <entry key="D1" value="914.2564915463493" />
+      <entry key="W1" value="937.119900414372" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.390449053840811E-247" />
-      <entry key="S5" value="3.672674699172113E-99" />
-      <entry key="S10" value="9.67383896689409E-50" />
-      <entry key="S30" value="9.355261087237086E-17" />
-      <entry key="S60" value="1.6729466769568353E-8" />
-      <entry key="M2" value="2.3163039555846104E-4" />
-      <entry key="M5" value="0.08571509117407239" />
-      <entry key="M10" value="0.7516520543472872" />
-      <entry key="M15" value="1.7056418688351966" />
-      <entry key="M30" value="4.325217969617767" />
-      <entry key="H1" value="7.316800249134776" />
-      <entry key="H2" value="9.690541697368433" />
-      <entry key="H4" value="11.205728498451142" />
-      <entry key="D1" value="12.679271116713384" />
-      <entry key="W1" value="12.953617489019077" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.056035662654821E-141" />
+      <entry key="S10" value="5.528142240079202E-71" />
+      <entry key="S30" value="3.8094277080264556E-24" />
+      <entry key="S60" value="1.9517755279492295E-12" />
+      <entry key="M2" value="1.3971130330341724E-6" />
+      <entry key="M5" value="0.004740566319902362" />
+      <entry key="M10" value="0.1028281767797306" />
+      <entry key="M15" value="0.38802352507482024" />
+      <entry key="M30" value="1.968581444854301" />
+      <entry key="H1" value="5.034338365535659" />
+      <entry key="H2" value="8.310352012165447" />
+      <entry key="H4" value="10.759527517296638" />
+      <entry key="D1" value="13.394435896471526" />
+      <entry key="W1" value="13.911727907943678" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6112826786086787" />
-      <entry key="MS500" value="2.700875961570153" />
-      <entry key="S2" value="7.647388655875274" />
-      <entry key="S5" value="14.559737903139713" />
-      <entry key="S10" value="25.754632170979775" />
-      <entry key="S30" value="79.7631158741474" />
-      <entry key="S60" value="126.5250249072604" />
-      <entry key="M2" value="167.8034190327715" />
-      <entry key="M5" value="225.45524907790272" />
-      <entry key="M10" value="287.7253132881551" />
-      <entry key="M15" value="337.17714890014844" />
-      <entry key="M30" value="441.4819784043014" />
-      <entry key="H1" value="544.2667326398724" />
-      <entry key="H2" value="620.4634174591481" />
-      <entry key="H4" value="667.5111212101177" />
-      <entry key="D1" value="712.3461996216718" />
-      <entry key="W1" value="720.6060778301139" />
+      <entry key="MS100" value="0.9518576408202605" />
+      <entry key="MS500" value="1.427189716597457" />
+      <entry key="S2" value="2.824513157897839" />
+      <entry key="S5" value="3.843246100580772" />
+      <entry key="S10" value="4.3561189317936435" />
+      <entry key="S30" value="4.768578536836491" />
+      <entry key="S60" value="4.882048933244859" />
+      <entry key="M2" value="4.994764375764655" />
+      <entry key="M5" value="13.066893201716903" />
+      <entry key="M10" value="59.47889608464455" />
+      <entry key="M15" value="121.21656746017686" />
+      <entry key="M30" value="292.45360914440306" />
+      <entry key="H1" value="502.7947557858745" />
+      <entry key="H2" value="683.2389111503995" />
+      <entry key="H4" value="804.7731360650389" />
+      <entry key="D1" value="927.6505034958853" />
+      <entry key="W1" value="951.0315658816137" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -101,25 +98,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;integrate-rabbitmq&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/mohammadshoubash/projects/Tazkara&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "integrate-rabbitmq",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/mohammadshoubash/projects/Tazkara",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "ml.llm.LLMThirdPartyAiProvidersConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging" />
@@ -197,6 +195,11 @@
     <MESSAGE value="feat(api-gateway): configure routes and Docker setup" />
     <MESSAGE value="chore(docker): expose backend services internally" />
     <MESSAGE value="feat(api-gateway): aggregate service API docs in Swagger UI" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(api-gateway): aggregate service API docs in Swagger UI" />
+    <MESSAGE value="feat(api-gateway): configure routes and Swagger docs" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(api-gateway): configure routes and Swagger docs" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
