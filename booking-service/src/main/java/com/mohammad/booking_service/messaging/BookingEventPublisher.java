@@ -12,9 +12,6 @@ public class BookingEventPublisher {
     @Value("${app.rabbitmq.booking.exchange}")
     private String bookingExchange;
 
-    @Value("${app.rabbitmq.payment.exchange}")
-    private String paymentExchange;
-
     @Value("${app.rabbitmq.booking-created-routing-key}")
     private String bookingCreatedRoutingKey;
 
@@ -37,6 +34,6 @@ public class BookingEventPublisher {
     }
 
     public void publishPaymentCompleted(PaymentCompletedEvent event) {
-        rabbitTemplate.convertAndSend(paymentExchange, paymentCompletedRoutingKey, event);
+        rabbitTemplate.convertAndSend(bookingExchange, paymentCompletedRoutingKey, event);
     }
 }
