@@ -48,6 +48,12 @@ public class PaymentService {
     @Autowired
     private BookingEventPublisher bookingEventPublisher;
 
+    @Autowired
+    private OutboxService outboxService;
+
+    @Value("${app.rabbitmq.payment-completed-routing-key}")
+    private String paymentCompletedRoutingKey;
+
     @Transactional
     public ResponseEntity<String> payForBooking(String reference, PaymentRequest paymentRequest, String token){
         RestClient restClient = RestClient.create();
@@ -129,7 +135,11 @@ public class PaymentService {
         paymentRepository.save(payment);
 
         // 10 dispatch rabbitmq payment completed event
-        bookingEventPublisher.publishPaymentCompleted(
+        outboxService.saveEvent(
+                "PAYMENT",
+                payment.getId(),
+                "PAYMENT_COMPLETED",
+                paymentCompletedRoutingKey,
                 new PaymentCompletedEvent(
                     booking.getId(),
                     booking.getReference(),
@@ -141,6 +151,21 @@ public class PaymentService {
                     LocalDateTime.now()
                 )
         );
+
+
+
+//        bookingEventPublisher.publishPaymentCompleted(
+//                new PaymentCompletedEvent(
+//                    booking.getId(),
+//                    booking.getReference(),
+//                    Long.valueOf(booking.getEventId()),
+//                    Long.valueOf(booking.getUserId()),
+//                    payment.getId(),
+//                    booking.getTotalAmount(),
+//                    paymentRequest.paymentMethod(),
+//                    LocalDateTime.now()
+//                )
+//        );
 
         // 11. Update booking status
         booking.setStatus(BookingStatus.CONFIRMED.name());
