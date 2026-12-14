@@ -40,6 +40,10 @@ public class Payment {
         return paymentTime;
     }
 
+    public Long getId(){
+        return id;
+    }
+
     public Booking getBooking(){
         return booking;
     }

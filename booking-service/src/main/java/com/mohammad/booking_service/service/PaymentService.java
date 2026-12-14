@@ -7,6 +7,8 @@ import com.mohammad.booking_service.entity.Payment;
 import com.mohammad.booking_service.event.BookingStatusChangedEvent;
 import com.mohammad.booking_service.exception.*;
 import com.mohammad.booking_service.factory.PaymentStrategyFactory;
+import com.mohammad.booking_service.messaging.BookingEventPublisher;
+import com.mohammad.booking_service.messaging.PaymentCompletedEvent;
 import com.mohammad.booking_service.repository.BookingRepository;
 import com.mohammad.booking_service.repository.PaymentRepository;
 import com.mohammad.booking_service.strategy.PaymentStrategy;
@@ -19,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 
@@ -41,6 +44,9 @@ public class PaymentService {
 
     @Autowired
     private PaymentStrategyFactory paymentStrategyFactory;
+
+    @Autowired
+    private BookingEventPublisher bookingEventPublisher;
 
     @Transactional
     public ResponseEntity<String> payForBooking(String reference, PaymentRequest paymentRequest, String token){
@@ -122,11 +128,25 @@ public class PaymentService {
         // 9. Save payment
         paymentRepository.save(payment);
 
-        // 10. Update booking status
+        // 10 dispatch rabbitmq payment completed event
+        bookingEventPublisher.publishPaymentCompleted(
+                new PaymentCompletedEvent(
+                    booking.getId(),
+                    booking.getReference(),
+                    Long.valueOf(booking.getEventId()),
+                    Long.valueOf(booking.getUserId()),
+                    payment.getId(),
+                    booking.getTotalAmount(),
+                    paymentRequest.paymentMethod(),
+                    LocalDateTime.now()
+                )
+        );
+
+        // 11. Update booking status
         booking.setStatus(BookingStatus.CONFIRMED.name());
         bookingRepository.save(booking);
 
-        // 11. Publish booking status changed event
+        // 12. Publish booking status changed event
         String attendeeEmail = (String) identityResponse.get("email");
         eventPublisher.publishEvent(new BookingStatusChangedEvent(
                 booking.getReference(),

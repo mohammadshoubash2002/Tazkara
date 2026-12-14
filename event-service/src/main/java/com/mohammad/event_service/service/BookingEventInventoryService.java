@@ -41,4 +41,19 @@ public class BookingEventInventoryService {
                 BookingEventType.BOOKING_CANCELLED
         );
     }
+
+    @Transactional
+    public void handlePaymentCompleted(com.mohammad.event_service.messaging.PaymentCompletedEvent event) {
+        if (processedBookingEventService.alreadyProcessed(
+                event.getBookingId(),
+                BookingEventType.BOOKING_CANCELLED
+        )) {
+            return;
+        }
+
+        processedBookingEventService.markAsProcessed(
+                event.getBookingId(),
+                BookingEventType.PAYMENT_COMPLETED
+        );
+    }
 }

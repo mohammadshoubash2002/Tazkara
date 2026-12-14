@@ -28,9 +28,20 @@ public class RabbitMqConfig {
     @Value("${app.rabbitmq.booking-cancelled-routing-key}")
     private String bookingCancelledRoutingKey;
 
+    @Value("${app.rabbitmq.payment-completed-queue}")
+    private String paymentCompletedQueue;
+
+    @Value("${app.rabbitmq.payment-completed-routing-key}")
+    private String paymentCompletedRoutingKey;
+
     @Bean
     public DirectExchange bookingExchange() {
         return new DirectExchange(exchange);
+    }
+
+    @Bean
+    public DirectExchange paymentExchange() {
+        return new DirectExchange("payment.exchange");
     }
 
     @Bean
@@ -41,6 +52,11 @@ public class RabbitMqConfig {
     @Bean
     public Queue bookingCancelledQueue() {
         return new Queue(bookingCancelledQueue, true);
+    }
+
+    @Bean
+    public Queue paymentCompletedQueue() {
+        return new Queue(paymentCompletedQueue, true);
     }
 
     @Bean
@@ -57,6 +73,14 @@ public class RabbitMqConfig {
                 .bind(bookingCancelledQueue())
                 .to(bookingExchange())
                 .with(bookingCancelledRoutingKey);
+    }
+
+    @Bean
+    public Binding paymentCompletedBinding() {
+        return BindingBuilder
+                .bind(paymentCompletedQueue())
+                .to(paymentExchange())
+                .with(paymentCompletedRoutingKey);
     }
 
     @Bean
