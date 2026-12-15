@@ -4,14 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="feat(event): configure RabbitMQ DLQ and retry mechanism">
+    <list default="true" id="978c092c-fbb9-4156-97df-57947491ff84" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/config-server/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/booking-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config-server/src/main/java/com/mohammad/config_server/ConfigServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/config-server/src/main/java/com/mohammad/config_server/ConfigServerApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/booking-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/booking-service/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config-server/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/config-server/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/event-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/event-service/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/identity-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/identity-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/identity-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/identity-service/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,7 +23,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="402" />
+    <option name="cachedIndexableFilesCount" value="425" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -36,61 +40,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0002769666711269" />
-      <entry key="S2" value="1.1290050994264265" />
-      <entry key="S5" value="1.440801182737496" />
-      <entry key="S10" value="1.6639285976198765" />
-      <entry key="S30" value="1.872382861861941" />
-      <entry key="S60" value="1.9340143799068703" />
-      <entry key="M2" value="1.9664617191839406" />
-      <entry key="M5" value="2.1427179564230108" />
-      <entry key="M10" value="6.302065999550621" />
-      <entry key="M15" value="19.336566808862656" />
-      <entry key="M30" value="103.45081162847859" />
-      <entry key="H1" value="299.14543300527396" />
-      <entry key="H2" value="539.4778009958463" />
-      <entry key="H4" value="735.4928889567449" />
-      <entry key="D1" value="959.685832968207" />
-      <entry key="W1" value="1005.1885697818149" />
+      <entry key="MS100" value="1.9349570484602667" />
+      <entry key="MS500" value="4.404401019690837" />
+      <entry key="S2" value="12.807450133472278" />
+      <entry key="S5" value="24.016753359637416" />
+      <entry key="S10" value="33.53422234504034" />
+      <entry key="S30" value="44.52459785385359" />
+      <entry key="S60" value="49.1745102619443" />
+      <entry key="M2" value="52.462799449720734" />
+      <entry key="M5" value="56.30691351999888" />
+      <entry key="M10" value="71.01756851437545" />
+      <entry key="M15" value="93.72366073969053" />
+      <entry key="M30" value="177.93320485969716" />
+      <entry key="H1" value="373.6043877005646" />
+      <entry key="H2" value="717.4767816563053" />
+      <entry key="H4" value="1110.5324695465665" />
+      <entry key="D1" value="1702.379730453595" />
+      <entry key="W1" value="1842.2887811080614" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="9.191102006609678E-167" />
-      <entry key="S10" value="1.3629398839325898E-83" />
-      <entry key="S30" value="4.4647597442645295E-28" />
-      <entry key="S60" value="3.585406858708454E-14" />
-      <entry key="M2" value="3.260978381431089E-7" />
-      <entry key="M5" value="0.00491049817797977" />
-      <entry key="M10" value="0.12319562464080717" />
-      <entry key="M15" value="0.3802864341781628" />
-      <entry key="M30" value="1.547502106794022" />
-      <entry key="H1" value="4.339538026045117" />
-      <entry key="H2" value="8.247699963610916" />
-      <entry key="H4" value="11.729958826397878" />
-      <entry key="D1" value="15.960815302934147" />
-      <entry key="W1" value="16.847011675157255" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="2.2690333640246475E-243" />
+      <entry key="S30" value="2.700589216486909E-81" />
+      <entry key="S60" value="9.379104644339638E-41" />
+      <entry key="M2" value="1.8451598574441974E-20" />
+      <entry key="M5" value="2.887836794493503E-8" />
+      <entry key="M10" value="3.4027747318331794E-4" />
+      <entry key="M15" value="0.007908662151596158" />
+      <entry key="M30" value="0.2110054808189788" />
+      <entry key="H1" value="1.4948587388515473" />
+      <entry key="H2" value="5.039830957413693" />
+      <entry key="H4" value="10.022916911403748" />
+      <entry key="D1" value="18.501204685924552" />
+      <entry key="W1" value="20.621710911539946" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.053260253608334E-4" />
-      <entry key="MS500" value="0.22723082083316892" />
-      <entry key="S2" value="0.7680140221767443" />
-      <entry key="S5" value="1.2219964667785663" />
-      <entry key="S10" value="1.5283590024416032" />
-      <entry key="S30" value="1.818931913245437" />
-      <entry key="S60" value="1.9060555763076457" />
-      <entry key="M2" value="1.9521570342715517" />
-      <entry key="M5" value="2.1418075229542852" />
-      <entry key="M10" value="6.4220694501351065" />
-      <entry key="M15" value="19.714205971669426" />
-      <entry key="M30" value="104.99537832052658" />
-      <entry key="H1" value="303.4814786148359" />
-      <entry key="H2" value="547.7224038794518" />
-      <entry key="H4" value="747.2207184246851" />
-      <entry key="D1" value="975.6461785547843" />
-      <entry key="W1" value="1022.0355109607793" />
+      <entry key="MS100" value="1.8861055564738272" />
+      <entry key="MS500" value="4.384210117467903" />
+      <entry key="S2" value="12.793664368532786" />
+      <entry key="S5" value="24.005927388292875" />
+      <entry key="S10" value="33.52646591813557" />
+      <entry key="S30" value="44.52106714805921" />
+      <entry key="S60" value="49.17251759056165" />
+      <entry key="M2" value="52.4617154364828" />
+      <entry key="M5" value="56.30644187826479" />
+      <entry key="M10" value="71.0176110677025" />
+      <entry key="M15" value="93.73124693967212" />
+      <entry key="M30" value="178.14317798916716" />
+      <entry key="H1" value="375.0967883017639" />
+      <entry key="H2" value="722.5133857314572" />
+      <entry key="H4" value="1120.5525859538561" />
+      <entry key="D1" value="1720.8801645906292" />
+      <entry key="W1" value="1862.9103715812946" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -102,27 +106,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/mohammadshoubash/projects/Tazkara",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "ml.llm.LLMThirdPartyAiProvidersConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/mohammadshoubash/projects/Tazkara/config-server&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;ml.llm.LLMThirdPartyAiProvidersConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/config-server" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/messaging" />
       <recent name="$PROJECT_DIR$/booking-service/src/main/java/com/mohammad/booking_service/dto/messaging" />
