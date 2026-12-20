@@ -40,6 +40,7 @@ services:
         - SPRING_CONFIG_IMPORT=configserver:http://config-server:8888
       networks:
         - default
+      restart: on-failure
 
     identity-service:
       build: ./identity-service
@@ -56,6 +57,7 @@ services:
         - identity-service-data:/app/data
       networks:
         - default
+      restart: on-failure
 
     event-service:
       build: ./event-service
@@ -80,6 +82,7 @@ services:
         - event-service-data:/app/data
       networks:
         - default
+      restart: on-failure
 
     booking-service:
       build: ./booking-service
@@ -105,6 +108,7 @@ services:
         - booking-service-data:/app/data
       networks:
         - default
+      restart: on-failure
 
 volumes: 
   identity-service-data:
