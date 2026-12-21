@@ -1,6 +1,6 @@
 # Tazkara - Event Ticketing & Reservation Platform
 
-**Tazkara** is a microservices-based event ticketing platform built with **Spring Boot 4**, **Spring Cloud Gateway**, **Spring Security (JWT)**, **RabbitMQ**, and **Docker**. It provides a complete event lifecycle: identity management, event creation, real-time ticket inventory with concurrency protection (zero overselling), booking holds with automatic expiration, event-driven ticket release via RabbitMQ, payment simulation, and a unified API Gateway with aggregated Swagger UI.
+**Tazkara** is a microservices-based event ticketing platform built with **Spring Boot 4**, **Spring Cloud Gateway**, **Spring Cloud Config**, **Spring Security (JWT)**, **RabbitMQ**, **Micrometer Tracing & Zipkin**, and **Docker**. It provides a complete event lifecycle: identity management, event creation, real-time ticket inventory with concurrency protection (zero overselling), booking holds with automatic expiration, event-driven ticket release via RabbitMQ, payment simulation, centralized Git-backed configuration, end-to-end distributed tracing, and a unified API Gateway with aggregated Swagger UI.
 
 ---
 
@@ -8,7 +8,7 @@
 
 The system uses the **Database-per-Service** pattern for loose coupling and service independence.
 
-![Architecture Diagram](https://lh3.googleusercontent.com/d/16NWgwr59ev7CoryRX-bbhmaLwNAdd_tb=w1200)
+![Architecture Diagram](https://lh3.googleusercontent.com/d/1AtfuwZxVr_2ni9OM10mw-v3hS9IsQQP6=w1200)
 
 ---
 
@@ -22,7 +22,9 @@ When running via Docker Compose, **`api-gateway` (`8080`)** is the unified HTTP 
 | **identity-service** | `8081` | `jdbc:h2:file:./data/identitydb` | [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html) or `/identity/v3/api-docs` |
 | **event-service** | `8082` | `jdbc:h2:file:./data/eventdb` | [http://localhost:8082/swagger-ui/index.html](http://localhost:8082/swagger-ui/index.html) or `/events/v3/api-docs` |
 | **booking-service** | `8083` | `jdbc:h2:file:./data/bookingdb` | [http://localhost:8083/swagger-ui/index.html](http://localhost:8083/swagger-ui/index.html) or `/bookings/v3/api-docs` |
+| **config-server** | `8888` | External Git repo (`tazkara-configuration`) | [http://localhost:8888/actuator/health](http://localhost:8888/actuator/health) |
 | **rabbitmq** | `5678` (AMQP `5672`) / `15672` | `rabbitmq-data` volume | [http://localhost:15672](http://localhost:15672) (`guest` / `guest`) |
+| **zipkin** | `9411` | In-memory (Zipkin) | [http://localhost:9411](http://localhost:9411) |
 
 ---
 
@@ -37,16 +39,19 @@ docker compose up --build
 ### Option 2: Run Locally (Maven)
 Make sure you have **Java 17+** installed:
 ```bash
-# Terminal 1: Identity Service
+# Terminal 1: Config Server (start first so services can fetch remote configuration)
+cd config-server && ./mvnw clean spring-boot:run
+
+# Terminal 2: Identity Service
 cd identity-service && ./mvnw clean spring-boot:run
 
-# Terminal 2: Event Service
+# Terminal 3: Event Service
 cd event-service && ./mvnw clean spring-boot:run
 
-# Terminal 3: Booking Service
+# Terminal 4: Booking Service
 cd booking-service && ./mvnw clean spring-boot:run
 
-# Terminal 4: API Gateway
+# Terminal 5: API Gateway
 cd api-gateway && ./mvnw clean spring-boot:run
 ```
 
@@ -121,6 +126,15 @@ cd api-gateway && ./mvnw clean spring-boot:run
 - **Docker Port Mapping**: In `docker-compose.yml`, `api-gateway` (`8080`) serves as the unified gateway while `identity-service` (`8081`), `event-service` (`8082`), and `booking-service` (`8083`) also map their ports to the host for direct service access.
 - **Aggregated Swagger UI & CORS**: `api-gateway` rewrites `/identity/v3/api-docs`, `/events/v3/api-docs`, and `/bookings/v3/api-docs` to each service's `/v3/api-docs`, presenting all three APIs in one Swagger UI at `http://localhost:8080/swagger-ui.html`. Each service's `OpenApiConfig` sets the server URL to `/` so "Try it out" requests route through the gateway. Global CORS is configured at the gateway for `http://localhost:3000` and `http://localhost:5173`, and Actuator exposes `health`, `info`, and `gateway` endpoints.
 
+### 8. Centralized Configuration (Spring Cloud Config)
+- `config-server` (port `8888`, `clone-on-start=true`) serves shared and service-specific properties from the external Git repository (`mohammadshoubash2002/tazkara-configuration`, `configuration/` search path on `main`).
+- All microservices (`api-gateway`, `identity-service`, `event-service`, `booking-service`) use Spring Boot's `spring.config.import` (`optional:configserver:http://localhost:8888` locally, overridden to `configserver:http://config-server:8888` via `SPRING_CONFIG_IMPORT` in `docker-compose.yml`), replacing legacy `bootstrap.yml` files and eliminating duplicated local properties.
+
+### 9. Distributed Tracing & Observability (Micrometer + Zipkin)
+- **End-to-End Tracing**: `api-gateway`, `identity-service`, `event-service`, and `booking-service` include `spring-boot-starter-actuator`, `spring-boot-micrometer-tracing-brave`, and `spring-boot-starter-zipkin` to generate and export trace spans to Zipkin (`http://zipkin:9411/api/v2/spans` in Docker via `ZIPKIN_ENDPOINT`, `http://localhost:9411/api/v2/spans` locally).
+- **HTTP Trace Propagation**: `EventService`, `BookingService`, `BookingExpiryService`, `PaymentService`, and `DatabaseUserDetailsService` build `RestClient` from an injected `RestClient.Builder` rather than calling `RestClient.create()`, ensuring trace context headers propagate across synchronous service-to-service REST calls.
+- **RabbitMQ Trace Propagation**: `RabbitMqConfig` in `booking-service` enables `rabbitTemplate.setObservationEnabled(true)` alongside `spring.rabbitmq.template.observation-enabled=true` and `spring.rabbitmq.listener.simple.observation-enabled=true` so trace IDs flow seamlessly across asynchronous RabbitMQ events.
+
 ---
 
 ## 🏗 Patterns Used & Where
@@ -139,6 +153,8 @@ cd api-gateway && ./mvnw clean spring-boot:run
 | **Dead-Letter Queue (DLQ) & Retry** | `event-service` | Failed messages are retried up to 3 times with exponential backoff before routing via `booking.dlx` to `booking.created.dlq`, `booking.cancelled.dlq`, and `payment.completed.dlq`. |
 | **Idempotent Consumer** | `event-service` | `ProcessedBookingEvent` tracks processed `(bookingId, eventType)` pairs so redelivered RabbitMQ messages never process twice. |
 | **API Gateway** | `api-gateway` | Spring Cloud Gateway WebFlux provides path-based routing, aggregated OpenAPI/Swagger UI, and global CORS. |
+| **Externalized Configuration** | `config-server`, all services | Centralizes shared and per-service/profile properties in a Git repository via Spring Cloud Config Server. |
+| **Distributed Tracing** | `api-gateway`, `identity-service`, `event-service`, `booking-service`, `zipkin` | Micrometer Tracing (Brave) + Zipkin tracks requests across REST (`RestClient.Builder`) and RabbitMQ (`RabbitTemplate` / `@RabbitListener`) under a unified trace ID. |
 
 ---
 
