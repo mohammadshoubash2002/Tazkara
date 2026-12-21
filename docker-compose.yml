@@ -38,6 +38,7 @@ services:
         - EVENT_SERVICE_URL=http://event-service:8082
         - BOOKING_SERVICE_URL=http://booking-service:8083
         - SPRING_CONFIG_IMPORT=configserver:http://config-server:8888
+        - ZIPKIN_ENDPOINT=http://zipkin:9411/api/v2/spans
       networks:
         - default
       restart: on-failure
@@ -53,6 +54,7 @@ services:
 #        - "8081"
       environment:
         - SPRING_CONFIG_IMPORT=configserver:http://config-server:8888
+        - ZIPKIN_ENDPOINT=http://zipkin:9411/api/v2/spans
       volumes:
         - identity-service-data:/app/data
       networks:
@@ -78,6 +80,7 @@ services:
         - SPRING_RABBITMQ_USERNAME=guest
         - SPRING_RABBITMQ_PASSWORD=guest
         - SPRING_CONFIG_IMPORT=configserver:http://config-server:8888
+        - ZIPKIN_ENDPOINT=http://zipkin:9411/api/v2/spans
       volumes:
         - event-service-data:/app/data
       networks:
@@ -104,11 +107,19 @@ services:
         - SPRING_RABBITMQ_USERNAME=guest
         - SPRING_RABBITMQ_PASSWORD=guest
         - SPRING_CONFIG_IMPORT=configserver:http://config-server:8888
+        - ZIPKIN_ENDPOINT=http://zipkin:9411/api/v2/spans
       volumes:
         - booking-service-data:/app/data
       networks:
         - default
       restart: on-failure
+    zipkin:
+      image: openzipkin/zipkin
+      container_name: zipkin
+      ports:
+        - "9411:9411"
+      networks:
+        - default
 
 volumes: 
   identity-service-data:
