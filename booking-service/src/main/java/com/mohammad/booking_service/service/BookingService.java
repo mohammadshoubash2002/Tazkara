@@ -82,9 +82,14 @@ public class BookingService {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final String REFERENCE_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
+    private final RestClient restClient;
+
+    public BookingService(RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder.build();
+    }
+
     @Transactional
     public ResponseEntity<BookingResponse> addBooking(Integer eventId, AddBookingRequest addBookingRequest, String token) {
-        RestClient restClient = RestClient.create();
 
         // 1. Authenticate & verify role (Organizers cannot book)
         LinkedHashMap<?, ?> identityResponse = restClient
@@ -241,7 +246,6 @@ public class BookingService {
     }
 
     private Integer verifyAttendeeAndGetUserId(String token) {
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<?, ?> identityResponse;
         try {
@@ -273,7 +277,6 @@ public class BookingService {
     }
 
     private Integer verifyOrganizerAndGetUserId(String token){
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<?, ?> identityResponse;
         try {
@@ -305,7 +308,6 @@ public class BookingService {
     }
 
     private GetMyBookingsResponse mapToGetMyBookingsResponse(Booking booking, Map<Integer, EventSummaryDto> eventCache) {
-        RestClient restClient = RestClient.create();
 
         EventSummaryDto eventDto = null;
 
@@ -439,7 +441,6 @@ public class BookingService {
         // 5. Handle CONFIRMED vs PENDING_PAYMENT
         if (BookingStatus.CONFIRMED.name().equalsIgnoreCase(booking.getStatus())) {
             // Fetch event to get start date
-            RestClient restClient = RestClient.create();
             LinkedHashMap<?, ?> eventResponse;
             try {
                 eventResponse = restClient
@@ -491,7 +492,6 @@ public class BookingService {
         bookingRepository.save(booking);
 
         // 7. Publish booking status changed event
-        RestClient restClient = RestClient.create();
         LinkedHashMap<?, ?> identityResponse = null;
         try{
             identityResponse =  restClient
@@ -558,7 +558,6 @@ public class BookingService {
         EventTicketTypeData releaseRequest = new EventTicketTypeData(booking.getEventId(), ticketCounts);
 
         try {
-            RestClient restClient = RestClient.create();
             restClient.put()
                     .uri(eventServiceUrl + "/api/ticket-types/release")
                     .body(releaseRequest)
@@ -575,7 +574,6 @@ public class BookingService {
             return userEmailCache.get(userId);
         }
         try {
-            RestClient restClient = RestClient.create();
             LinkedHashMap<?, ?> userResponse = restClient
                     .get()
                     .uri(identityServiceUrl + "/api/users/" + userId)
@@ -598,7 +596,6 @@ public class BookingService {
         // 1. Event owner only (the Booking Service verifies ownership through the Event Service).
         Integer userId = verifyOrganizerAndGetUserId(token);
 
-        RestClient restClient = RestClient.create();
         LinkedHashMap<?, ?> eventResponse;
         try {
             eventResponse = restClient
@@ -726,7 +723,6 @@ public class BookingService {
         // 1. Verify caller is Organizer and owns the event
         Integer userId = verifyOrganizerAndGetUserId(token);
 
-        RestClient restClient = RestClient.create();
         LinkedHashMap<?, ?> eventResponse;
         try {
             eventResponse = restClient
@@ -878,7 +874,6 @@ public class BookingService {
     private EventSummaryDto fetchEventSummary(Integer eventId) {
         if (eventId == null) return null;
         try {
-            RestClient restClient = RestClient.create();
             LinkedHashMap<?, ?> eventResponse = restClient
                     .get()
                     .uri(eventServiceUrl + "/api/events/" + eventId)

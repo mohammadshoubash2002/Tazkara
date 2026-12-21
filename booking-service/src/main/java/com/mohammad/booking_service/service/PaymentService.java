@@ -54,9 +54,14 @@ public class PaymentService {
     @Value("${app.rabbitmq.payment-completed-routing-key}")
     private String paymentCompletedRoutingKey;
 
+    private final RestClient restClient;
+
+    public PaymentService(RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder.build();
+    }
+
     @Transactional
     public ResponseEntity<String> payForBooking(String reference, PaymentRequest paymentRequest, String token){
-        RestClient restClient = RestClient.create();
 
         // 1. Authenticate & verify role (Organizers cannot book)
         LinkedHashMap<?, ?> identityResponse = restClient

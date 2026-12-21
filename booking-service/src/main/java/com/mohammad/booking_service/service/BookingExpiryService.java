@@ -37,6 +37,12 @@ public class BookingExpiryService {
     @Autowired
     private ApplicationEventPublisher eventPublisher;
 
+    private final RestClient restClient;
+
+    public BookingExpiryService(RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder.build();
+    }
+
     @Transactional
     public void expireBooking(Long bookingId) {
         // 1. Acquire pessimistic write lock (SELECT ... FOR UPDATE) on the booking record
@@ -62,7 +68,6 @@ public class BookingExpiryService {
         bookingRepository.save(booking);
 
         // 5. Publish booking expired event
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<?, ?> identityResponse =  restClient
                 .get()
@@ -97,7 +102,6 @@ public class BookingExpiryService {
         EventTicketTypeData releaseRequest = new EventTicketTypeData(booking.getEventId(), ticketCounts);
 
         try {
-            RestClient restClient = RestClient.create();
             restClient.put()
                     .uri(eventServiceUrl + "/api/ticket-types/release")
                     .body(releaseRequest)

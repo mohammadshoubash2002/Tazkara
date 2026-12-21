@@ -38,10 +38,15 @@ public class EventService {
 
     @Value("${booking.service.url:http://localhost:8083}")
     private String bookingServiceUrl;
+
+    private final RestClient restClient;
+
+    public EventService(RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder.build();
+    }
     
 
     public ResponseEntity<CreateEventResponse> createEvent(CreateEventRequest eventRequest, String token) {
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<String, Object> response = restClient
                 .get()
@@ -111,7 +116,6 @@ public class EventService {
         Event event = eventRepository.findById(event_id)
                 .orElseThrow(() -> new EventNotFoundException("Event not found"));
 
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<String, Object> response = restClient
                 .get()
@@ -195,7 +199,6 @@ public class EventService {
         Event event = eventRepository.findById(event_id)
                 .orElseThrow(() -> new EventNotFoundException("Event not found"));
 
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<String, Object> response = restClient
                 .get()
@@ -256,7 +259,6 @@ public class EventService {
     }
 
     public Page<EventResponse> getMyEvents(String token, String status, Integer page, Integer pageSize){
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<String, Object> response = restClient
                 .get()
@@ -309,7 +311,6 @@ public class EventService {
                 .orElseThrow(() -> new EventNotFoundException("Event not found"));
 
         // 2. Authenticate user from identity-service
-        RestClient restClient = RestClient.create();
 
         LinkedHashMap<?, ?> response = restClient
                 .get()
